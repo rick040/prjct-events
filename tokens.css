@@ -1,0 +1,149 @@
+/* PRJCT Events — generated from tokens.json */
+:root, [data-theme="paper"] {
+  --ground: #e4e2dc; /* Paginagrond. Paper is het grijze drukpapier van de briefing; Night is de zaal met het licht uit. Gelijk voor elk event. Nooit crème, nooit wit. */
+  --ground-raised: #f2f1ed; /* Vlakken die boven de grond liggen: het wordmark-blok, formuliervelden, de print van het draaiboek. */
+  --ink: #000000; /* Alle tekst, lijnen van de illustratie en stipple-punten. Bewust puur zwart: de inkt van een drukproef, geen getint bijna-zwart. Leesbaar op ground en ground-raised in beide thema's (minstens 14:1). */
+  --ink-muted: #55534d; /* Bijschriften, meta-regels en secundaire tekst op ground en ground-raised (minstens 6:1 in beide thema's). Niet voor knoppen. */
+  --grain: #8f8c84; /* Alleen decoratief: de lichte stipple van gebouwen en publiek, coördinaten in de marge. Nooit voor tekst die gelezen moet worden. */
+  --line: #b9b6ad; /* Haarlijnen: rasterlijnen, scheiding tussen rijen in een lijst. Draagt geen betekenis. */
+  --line-strong: #000000; /* Randen van velden en ghost-knoppen, de leader-lijn van een annotatie. 3:1 of meer op ground. */
+  --label: #000000; /* Vulling van het zwarte label-blok (Tag tone ink, CaptionBar, Annotation). */
+  --on-label: #f2f1ed; /* Tekst op een label-vulling. */
+  --tape: #ffd60a; /* Gaffertape-geel van PRJCT Events: markeert wat telt. Hoofd-CTA, het ene kernfeit op een beeld, routes en afzettingen in een plattegrond. Blijft hetzelfde in elk event. Hooguit twee keer per scherm. Nooit als tekstkleur op paper (1,3:1). */
+  --on-tape: #000000; /* Tekst en iconen op tape. Altijd zwart, ook in Night (14:1). */
+  --heat: #ff4a1c; /* Huiskleur voor hitte: publiek, licht en podium. Standaardwaarde van `event` als er geen event-profiel actief is. Als vulling of puntkleur, als tekst alleen in Night (6:1 op ground). */
+  --on-heat: #000000; /* Tekst op een heat-vulling (6:1). */
+  --event: var(--heat); /* Accentkleur van het actieve event. Standaard gelijk aan `heat`; een EventScope overschrijft hem met de kleur uit het event-profiel (Presented By oranje, PRJCT Pop-up blauw). Gebruik voor publiek en licht in stipple, status Live en Uitverkocht, duotone, het ID-label op een EventCard en het event-vlak in een bento. Nooit voor huis-elementen zoals knoppen. */
+  --on-event: var(--on-heat); /* Tekst op een `event`-vulling. Elk event-profiel geeft zijn eigen waarde mee en moet minstens 4,5:1 halen op zijn accent. */
+  --object-paper: #f2f1ed; /* Papier van nagebouwde objecten (achterkant van een kaart, een biljet). Verandert niet mee met het thema: een object is een ding, geen interface. */
+  --object-ink: #000000; /* Inkt en behuizing van nagebouwde objecten (kaart, tv-kast). Verandert niet mee met het thema. Tekst op object-paper: 18:1. */
+  --scrim: rgba(0, 0, 0, 0.6); /* Donkere waas over een hero-foto, boven en onder, zodat lichte tekst leesbaar blijft. Alleen over foto's. */
+  --focus: #000000; /* Toetsenbordfocus: 2px solide ring, 2px verschoven van het element. Minstens 3:1 op ground en ground-raised in beide thema's. */
+}
+[data-theme="night"] {
+  --ground: #000000;
+  --ground-raised: #161616;
+  --ink: #e4e2dc;
+  --ink-muted: #9d9a92;
+  --grain: #5c5a55;
+  --line: #2f2e2b;
+  --line-strong: #e4e2dc;
+  --label: #e4e2dc;
+  --on-label: #000000;
+  --tape: #ffd60a;
+  --on-tape: #000000;
+  --heat: #ff5a2e;
+  --on-heat: #000000;
+  --event: var(--heat);
+  --on-event: var(--on-heat);
+  --object-paper: #f2f1ed;
+  --object-ink: #000000;
+  --scrim: rgba(0, 0, 0, 0.6);
+  --focus: #ffd60a;
+}
+:root {
+  --space-1: 4px; /* Tussen een stip en een label, tussen gestapelde meta-regels. */
+  --space-2: 8px; /* Binnenmarge van een Tag, gap tussen tags. */
+  --space-3: 12px; /* Binnenmarge van knoppen (verticaal 12, horizontaal space-4). */
+  --space-4: 16px; /* Kaartbinnenmarge op mobiel, gap tussen knoppen. */
+  --space-6: 24px; /* Gutter van het 12-koloms raster, binnenmarge van kaarten. */
+  --space-8: 32px; /* Paginamarge op desktop, afstand kop tot inhoud. */
+  --space-12: 48px; /* Afstand tussen blokken binnen een sectie. */
+  --space-24: 96px; /* Afstand tussen secties op desktop (64px op mobiel). */
+  --radius-0: 0; /* Standaard. Knoppen, tags, kaarten, velden en beelden zijn haaks. */
+  --radius-mark: 6px; /* Alleen het wordmark-blok rechtsboven. Het enige ronde vlak in het systeem. */
+  --radius-dot: 999px; /* Statusstip in een Tag en stipple-punten. */
+  --container: 1360px; /* Maximale breedte van de inhoud, inclusief paginamarges. */
+  --columns: 12; /* Kolommen op desktop; 6 op tablet, 4 op mobiel. */
+  --measure: 64ch; /* Maximale regellengte voor body en lead. */
+  --font-mono: "Martian Mono", "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --text-display-xl: 400 88px/92px var(--font-mono); /* Hero en cover van een social slide. Hoofdletters, maximaal vier regels. */
+  --text-display-l: 400 56px/60px var(--font-mono); /* Sectiekoppen op de homepage, titel van een editiepagina. */
+  --text-display-m: 400 32px/38px var(--font-mono); /* Kaarttitels, getallen in de StatStrip. */
+  --text-plan-label: 500 12px/16px var(--font-mono); /* Alleen tekst die op een plattegrond, foto of object gedrukt staat: annotaties, dossier-ID's, spec-blokken, de captionbalk van een slide. Hoofdletters. Nooit voor knoppen, navigatie of labels in de interface. */
+  --text-plan-meta: 400 11px/14px var(--font-mono); /* Kleine plan-tekst: ID's, slide-teller, onderschrift van een annotatie. */
+  --text-data: 400 14px/20px var(--font-mono); /* Cijfers en invoer: velden, draaiboekregels, tijden, assen van grafieken. */
+  --text-ui: 500 15px/20px var(--font-sans); /* Knoppen, navigatie, labels van velden en vlakken. Zinsopbouw, geen spatiëring. */
+  --text-ui-small: 400 13px/18px var(--font-sans); /* Toelichting onder getallen, plek en datum op kaarten, credits, helptekst. In ink-muted. */
+  --text-lead: 400 20px/30px var(--font-sans); /* Eerste alinea onder een hero of sectiekop. Maximaal 60 tekens per regel. */
+  --text-body: 400 16px/26px var(--font-sans); /* Lopende tekst, casebeschrijvingen. Maximaal 72 tekens per regel. */
+  --text-small: 400 14px/22px var(--font-sans); /* Voetnoten, disclaimers, helptekst bij velden. */
+}
+.display-xl {
+  font-family: var(--font-mono);
+  font-size: 88px;
+  line-height: 92px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.display-l {
+  font-family: var(--font-mono);
+  font-size: 56px;
+  line-height: 60px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.display-m {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.plan-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.plan-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+.data {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.ui {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.ui-small {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.lead {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.small {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}

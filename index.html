@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRJCT Events</title>
+<meta name="claude:search" content="Website van PRJCT Events, een Eindhovens event agency dat events bedenkt, brandt en neerzet, van hiphopfeest tot kleding-pop-up. Minimaal en beeldgedreven: foto's en objecten in 1-bit bitmap op grijs papier en zwart, met dossiers per event, 3D signature items en een intake in vijf stappen. Een agency-portfolio met een pixel-look.">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components/bundle.css">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+.wrap{max-width:var(--container);margin:0 auto;padding:0 var(--space-8)}
+.sec{padding:var(--space-24) 0}
+.sec.tight{padding:var(--space-12) 0}
+.sec[data-theme="night"]{background:var(--ground);color:var(--ink)}
+.dl{font:var(--text-display-l);font-size:clamp(32px,5.6vw,56px);line-height:1.07;text-transform:uppercase;text-wrap:balance;margin:0 0 var(--space-8);max-width:18ch}
+.dm{font:var(--text-display-m);font-size:clamp(22px,3vw,32px);text-transform:uppercase;text-wrap:balance;margin:0}
+.dxl{font:var(--text-display-xl);font-size:clamp(40px,8.4vw,96px);line-height:1;text-transform:uppercase;text-wrap:balance;margin:0}
+.lead{font:var(--text-lead);max-width:var(--measure);margin:0 0 var(--space-6)}
+.body{font:var(--text-body);max-width:var(--measure);margin:0 0 var(--space-4)}
+.lbl{font:var(--text-ui-small);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted)}
+.muted{color:var(--ink-muted)}
+.row{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-6)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-6)}
+/* bitmap: elk beeld plot rij voor rij in 1-bit pixels */
+.bit{position:relative;overflow:hidden;background:var(--bitbg,var(--ground-raised))}
+.bit canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;clip-path:inset(0 0 100% 0);transition:clip-path 1s steps(28)}
+.bit.on canvas{clip-path:inset(0)}
+.bit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.bit.orig img{opacity:1}
+.ev{--bitbg:var(--event)}
+.hero .bit{height:min(72vh,720px)}
+.hero .ann{position:absolute;z-index:2}
+.tile{display:block;color:inherit;text-decoration:none}
+.tile .bit{aspect-ratio:4/5}
+.tile .cap{display:flex;justify-content:space-between;gap:var(--space-3);padding-top:var(--space-3);border-top:1px solid var(--line-strong);margin-top:var(--space-3)}
+.tile .cap b{font:var(--text-ui);font-weight:600;text-transform:uppercase}
+.tile:hover .bit img,.tile:focus-visible .bit img{opacity:1}
+.tile.wide .bit{aspect-ratio:3/2}
+.obj{display:grid;justify-items:center;gap:var(--space-4);text-align:center}
+.pos{position:relative}
+.ann{position:absolute}
+details.part{border-bottom:1px solid var(--line)}
+details.part summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:52px;font:var(--text-ui);text-transform:uppercase;font-family:var(--font-mono)}
+details.part summary::-webkit-details-marker{display:none}
+details.part summary::after{content:"+";font-size:20px}
+details.part[open] summary::after{content:"\2212"}
+details.part p{font:var(--text-body);margin:0 0 var(--space-4);max-width:var(--measure)}
+.parts{border-top:1px solid var(--line-strong);margin-top:var(--space-6)}
+.ed{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--space-12);align-items:start}
+.ed .bit{aspect-ratio:4/5}
+.chips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-4) 0 var(--space-6)}
+.chip{font:var(--text-ui);padding:var(--space-2) var(--space-4);border:1px solid var(--line-strong);background:transparent;color:var(--ink);cursor:pointer;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+.intake{max-width:720px}
+.intake .pe-field,.intake input{width:100%}
+.nav2{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-8)}
+.sum{background:var(--ground-raised);padding:var(--space-6);margin:var(--space-6) 0;font:var(--text-body);white-space:pre-wrap}
+.top{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);flex-wrap:wrap;margin-bottom:var(--space-8)}
+.chap{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:var(--space-24) 0;position:relative}
+.chap[data-theme="night"]{background:var(--ground);color:var(--ink)}
+.chap.small{min-height:72vh;padding:var(--space-12) 0;border-top:1px solid var(--line)}
+.chap:first-child{padding-top:0}
+.plate{position:absolute;left:var(--space-8);bottom:var(--space-12);background:var(--label);color:var(--on-label);padding:var(--space-6);max-width:min(760px,calc(100% - 2 * var(--space-8)))}
+.plate .dxl{color:var(--on-label)}
+.chead{max-width:var(--measure)}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:var(--space-4);overflow-x:auto;scroll-snap-type:x mandatory;margin-top:var(--space-12);padding-bottom:var(--space-3)}
+.strip>*{scroll-snap-align:start}
+.names{list-style:none;margin:var(--space-8) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-6);align-items:baseline}
+.names li{font-family:var(--font-mono);text-transform:uppercase;line-height:1.1;letter-spacing:-.02em;transition:color var(--motion-instant,80ms)}
+.names li:hover{color:var(--event)}
+.names sup{font-size:.4em;margin-left:.2em;color:var(--event)}
+.slides{display:flex;gap:var(--space-6);overflow-x:auto;margin-top:var(--space-8);padding-bottom:var(--space-3)}
+.slides>*{flex:none}
+.phases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:var(--space-2)}
+.phases li{aspect-ratio:9/16;background:var(--ground-raised);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;padding:var(--space-2)}
+.phases .n{font-family:var(--font-mono);font-size:28px;color:var(--event)}
+.phases .k{font-family:var(--font-mono);font-size:10px;line-height:13px;word-break:break-all;color:var(--ink-muted)}
+.story{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--space-12)}
+.stick{position:sticky;top:88px;height:calc(100vh - 120px);align-self:start}
+.stickcap{position:absolute;left:var(--space-4);bottom:var(--space-4);z-index:2}
+.storybar{position:fixed;left:var(--space-4);bottom:var(--space-4);z-index:40}
+.storyprog{height:3px;background:var(--line);margin-top:4px}.storyprog i{display:block;height:100%;background:var(--event);transition:width var(--motion-base,280ms) steps(6)}
+@media(max-width:900px){.phases{grid-template-columns:repeat(5,minmax(0,1fr))}.story{grid-template-columns:minmax(0,1fr)}.stick{position:relative;top:0;height:60vh}.chap.small{min-height:50vh}.plate{left:var(--space-4);bottom:var(--space-6)}}
+/* case: horizontale banden over de volle breedte */
+.chero{position:relative;height:100vh;min-height:600px;overflow:hidden;background:var(--ground);color:var(--ink)}
+.chero.ev .ctitle,.chero.ev .hud,.chero.ev .vtext{color:#000}
+.chero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.chero .scrim{position:absolute;inset:0;background:linear-gradient(var(--scrim),transparent 28%,transparent 52%,var(--scrim))}
+.chero .frames{position:absolute;inset:0}
+.hud{position:absolute;inset:var(--space-6);pointer-events:none;z-index:3;color:#e4e2dc}
+.hud .c{position:absolute;width:28px;height:28px;border:0 solid currentColor}
+.hud .c.tl{top:0;left:0;border-width:1px 0 0 1px}.hud .c.tr{top:0;right:0;border-width:1px 1px 0 0}
+.hud .c.bl{bottom:0;left:0;border-width:0 0 1px 1px}.hud .c.br{bottom:0;right:0;border-width:0 1px 1px 0}
+.hud .t{position:absolute;font:12px/16px var(--font-mono);text-transform:uppercase;letter-spacing:.06em}
+.hud .t.tl{top:6px;left:40px}.hud .t.tr{top:6px;right:40px}.hud .t.bl{bottom:6px;left:40px}.hud .t.br{bottom:6px;right:40px}
+.vtext{position:absolute;left:var(--space-6);top:50%;transform:translate(-50%,-50%) rotate(-90deg);transform-origin:center;margin-left:14px;font:12px/16px var(--font-mono);text-transform:uppercase;letter-spacing:.12em;color:#e4e2dc;white-space:nowrap;z-index:3}
+.hpanel{position:absolute;right:calc(var(--space-6) + 48px);top:18%;z-index:4;width:min(320px,42vw)}
+.ctitle{position:absolute;left:calc(var(--space-6) + 40px);right:calc(var(--space-6) + 40px);bottom:calc(var(--space-6) + 40px);margin:0;z-index:4;font-family:var(--font-mono);font-weight:400;font-size:clamp(48px,11vw,168px);line-height:.9;letter-spacing:-.03em;text-transform:uppercase;color:#e4e2dc;text-wrap:balance}
+.dpanel{background:#e4e2dc;color:#000;border:1px solid #000;font:12px/16px var(--font-mono);text-transform:uppercase;letter-spacing:.04em}
+.dpanel .dh{background:var(--event);color:var(--on-event);padding:6px 10px}
+.dpanel .dimg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:1px solid #000;filter:grayscale(1) contrast(1.1)}
+.dpanel .dr{display:flex;justify-content:space-between;gap:12px;padding:6px 10px;border-top:1px solid #000}
+.dpanel .dr b{font-weight:400;text-align:right}
+.dpanel .dbar{align-items:center}.dpanel .dbar i{flex:1;height:8px;background:#000;display:block}.dpanel .dbar em{display:block;height:100%;background:var(--event)}
+.band{position:relative;padding:var(--space-24) 0;overflow:hidden}
+.band[data-theme="night"]{background:var(--ground);color:var(--ink)}
+.band.flush{padding-top:0}
+.band.flush>.wrap:first-child{padding-top:var(--space-24)}
+.syn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-12);align-items:start}
+.halfx{height:260px;background:var(--event);margin-top:var(--space-8)}
+.plan{height:min(78vh,720px);background:var(--ground-raised)}
+.ppanel{position:absolute;right:var(--space-8);top:var(--space-8);width:min(300px,44vw);z-index:4}
+.inspect{height:min(90vh,820px);background:#000}
+.inspect .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.car{display:grid;grid-auto-flow:column;grid-auto-columns:min(72vw,900px);gap:var(--space-6);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 calc((100vw - min(72vw,900px)) / 2);scrollbar-width:none;margin-top:var(--space-4)}
+.car::-webkit-scrollbar{display:none}
+.slide{position:relative;aspect-ratio:16/10;overflow:hidden;scroll-snap-align:center;opacity:.4;transition:opacity var(--motion-base,280ms);color:inherit;text-decoration:none}
+.slide.on{opacity:1}
+.slide .poster{position:absolute;left:50%;top:50%;height:82%;transform:translate(-50%,-50%);box-shadow:0 24px 60px rgba(0,0,0,.5);z-index:2}
+.slide .scap{position:absolute;left:0;bottom:0;z-index:3;background:var(--label);color:var(--on-label);padding:var(--space-3) var(--space-4);display:flex;gap:var(--space-4);align-items:baseline}
+.slide .scap b{font:var(--text-display-m);font-size:clamp(18px,2.4vw,28px);text-transform:uppercase}
+.slide .scap span{font:var(--text-ui-small)}
+.prod{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,3fr);gap:var(--space-8);align-items:stretch}
+.pvis{position:relative;min-height:420px;display:flex;align-items:center;justify-content:center}
+.pvis .kv{display:block;max-height:70vh;max-width:100%;margin:0 auto}
+.plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-3);justify-content:center}
+.plist li{display:flex;gap:var(--space-3);align-items:center;border:1px solid var(--line-strong);padding:var(--space-2)}
+.plist b{display:block;font:var(--text-ui);font-weight:600}
+.pthumb{width:64px;height:64px;flex:none;background:var(--event)}
+.tiles4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.t4{position:relative;aspect-ratio:3/4;overflow:hidden;color:#e4e2dc;text-decoration:none}
+.t4o{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity var(--motion-base,280ms);z-index:1}
+.t4:hover .t4o,.t4:focus-visible .t4o{opacity:1}
+.t4l{position:absolute;left:0;right:0;bottom:var(--space-8);text-align:center;z-index:2;font-family:var(--font-mono);font-size:clamp(18px,2.6vw,34px);text-transform:uppercase;letter-spacing:-.02em;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.t4a{position:absolute;right:var(--space-4);top:var(--space-4);z-index:2;font-size:20px}
+.next{padding:0}
+.nextin{position:relative;display:block;height:min(70vh,640px);color:#e4e2dc;text-decoration:none;overflow:hidden}
+.nextt{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;z-index:3;padding:0 var(--space-8)}
+.nextt .lbl{color:#e4e2dc}
+.nextt .dxl{color:#e4e2dc;margin-top:var(--space-3)}
+.nextin:hover .nextt .dxl{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:10px}
+.story{height:420px;width:auto;flex:none}
+.rail{position:fixed;right:var(--space-4);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;mix-blend-mode:difference}
+.rail .rn{font:12px/16px var(--font-mono);margin-bottom:6px}
+.rail .rd{width:24px;height:20px;border:0;background:transparent;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:inherit}
+.rail .rd i{display:block;width:5px;height:5px;background:currentColor;opacity:.45}
+.rail .rd.on i{width:9px;height:9px;opacity:1}
+.rail .rc{writing-mode:vertical-rl;font:11px/14px var(--font-mono);text-transform:uppercase;letter-spacing:.1em;margin-top:8px}
+@media(max-width:900px){.syn,.prod{grid-template-columns:minmax(0,1fr)}.tiles4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hpanel{left:var(--space-6);right:auto;top:auto;bottom:40%;width:min(300px,calc(100% - 3rem))}.vtext{display:none}.ppanel{right:var(--space-4);top:var(--space-4);width:min(240px,60vw)}
+ .rail{display:none}.car{grid-auto-columns:86vw;padding:0 7vw}.dpanel .dimg{display:none}}
+/* scènes: schermvullend beeld blijft staan, de rest beweegt mee met de scroll */
+.scene{position:relative}
+.scene[data-theme="night"]{background:var(--ground);color:var(--ink)}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.bgl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bgl.blur{filter:blur(28px) saturate(1.2);transform:scale(1.15)}
+.bgl.dark{opacity:.45}
+.bgl.zoom{transform:scale(calc(1.18 - var(--p,0) * .18))}
+.stage .scrim{position:absolute;inset:0;background:linear-gradient(var(--scrim),transparent 30%,transparent 55%,var(--scrim));pointer-events:none}
+.scan{position:absolute;left:0;right:0;height:2px;background:var(--event);box-shadow:0 0 18px var(--event);z-index:2;opacity:0;pointer-events:none}
+.cross{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath d='M48 43v10M43 48h10' stroke='%23e4e2dc' stroke-width='1'/%3E%3C/svg%3E")}
+.scene[data-theme="paper"] .cross{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath d='M48 43v10M43 48h10' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E")}
+.fxshow{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity var(--motion-base,280ms) steps(4);z-index:4}
+.fxshow.on{opacity:1}
+.fxshow.hpanel{inset:auto;right:calc(var(--space-6) + 48px);top:16%;width:min(320px,42vw)}
+.fxshow.frames .pe-frames{position:absolute;inset:0}
+.bigdata{position:absolute;left:calc(var(--space-6) + 40px);top:14%;z-index:4;display:flex;gap:var(--space-12);color:#e4e2dc;font-family:var(--font-mono)}
+.bigdata div{font-size:clamp(40px,6vw,96px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.bigdata small,.nb small,.lunum small{display:block;font:12px/16px var(--font-mono);text-transform:uppercase;letter-spacing:.08em;margin-top:8px;opacity:.85}
+.ctitle.small{font-size:clamp(40px,8vw,120px)}
+.hot{position:absolute;z-index:5;display:flex;align-items:flex-start;gap:12px;pointer-events:auto;transform:translate(-22px,-22px)}
+.hb{width:44px;height:44px;flex:none;border:0;background:var(--event);color:var(--on-event);font:300 28px/1 var(--font-mono);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.hb:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hl{font:12px/16px var(--font-mono);color:#e4e2dc;text-shadow:0 1px 8px rgba(0,0,0,.7);padding-top:6px}
+.scene[data-theme="paper"] .hl{color:#000;text-shadow:none}
+.hl span,.hl code{display:block}.hl code{opacity:.75;font-family:inherit}
+.hcard{display:flex;gap:12px;background:#f2f1ed;color:#000;border:1px solid #000;padding:12px;width:min(340px,70vw)}
+.hct{flex:1;display:flex;flex-direction:column;gap:4px;font:13px/18px var(--font-mono)}
+.hct b{font:500 15px/20px var(--font-mono)}.hct span{color:#55534d}.hct code{font-family:inherit;margin-top:auto}
+.hcard img{width:96px;height:96px;object-fit:cover;flex:none}
+.flip{position:absolute;inset:0}
+.fl{position:absolute;inset:0;opacity:0;transition:opacity 0s}
+.fl.on{opacity:1}
+.fl .poster{position:absolute;right:8%;top:50%;height:72vh;max-width:46vw;object-fit:contain;transform:translateY(-50%);box-shadow:0 30px 80px rgba(0,0,0,.6);z-index:3}
+.flipinfo{position:absolute;left:calc(var(--space-6) + 40px);top:50%;transform:translateY(-50%);z-index:4;max-width:min(620px,50vw);color:var(--ink)}
+.flipnum{font-family:var(--font-mono);font-size:clamp(80px,14vw,220px);line-height:.9;letter-spacing:-.05em;margin:var(--space-3) 0}
+.flipnum small{font-size:.25em;letter-spacing:0;margin-left:.2em;color:var(--ink-muted)}
+.tline{position:absolute;left:calc(var(--space-6) + 40px);right:calc(var(--space-6) + 48px);bottom:var(--space-8);z-index:4}
+.tlax{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line-strong);margin-bottom:var(--space-2)}
+.tly{padding-top:8px;font:12px/16px var(--font-mono)}
+.tlm{display:flex;gap:4px;height:14px;margin-bottom:4px}
+.tlm i{width:14px;height:14px;background:var(--grain);display:block}
+.tlm i.on{background:var(--event);outline:2px solid var(--ink);outline-offset:1px}
+.side{position:absolute;right:calc(var(--space-6) + 48px);bottom:var(--space-12);z-index:5;width:min(360px,44vw);background:var(--ground-raised);border:1px solid var(--line-strong);padding:var(--space-4)}
+.side.dark{background:rgba(0,0,0,.72);border-color:#e4e2dc;color:#e4e2dc}
+.hbars{display:grid;gap:8px;margin-top:var(--space-3)}
+.hbar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.4em;gap:10px;align-items:center;font:12px/16px var(--font-mono);text-transform:uppercase}
+.hbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbt{height:12px;background:var(--line)}.hbt i{display:block;height:100%;width:0;background:var(--event)}
+.hbv{text-align:right;font-variant-numeric:tabular-nums}
+.lu{position:absolute;inset:0;padding:12vh calc(var(--space-6) + 48px) 20vh calc(var(--space-6) + 40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-12);align-items:center;z-index:4}
+.lunum{font-family:var(--font-mono);font-size:clamp(90px,16vw,260px);line-height:.85;letter-spacing:-.05em;text-align:right}
+.marq{position:absolute;left:0;right:0;bottom:6vh;overflow:hidden;z-index:4;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);padding:12px 0}
+.mtrack{display:flex;gap:48px;white-space:nowrap;width:max-content;font-family:var(--font-mono);font-size:clamp(28px,4vw,56px);text-transform:uppercase;letter-spacing:-.02em}
+.mtrack span:nth-child(3n){color:var(--event)}
+.vhead{position:absolute;left:calc(var(--space-6) + 40px);right:calc(var(--space-6) + 48px);top:12vh;z-index:4;display:flex;justify-content:space-between;align-items:end;gap:var(--space-4);flex-wrap:wrap}
+.hscroll{position:absolute;left:0;right:0;top:26vh;bottom:8vh;overflow:hidden;z-index:3}
+.htrack{display:flex;gap:var(--space-8);height:100%;padding:0 calc(var(--space-6) + 40px);width:max-content}
+.hcard2{position:relative;height:100%;flex:none;display:block;color:inherit}
+.hcard2 img{height:100%;width:auto;display:block;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.hcard2 .scap{position:absolute;left:0;bottom:0;background:var(--label);color:var(--on-label);padding:var(--space-2) var(--space-3);display:flex;gap:var(--space-3);align-items:baseline;font:12px/16px var(--font-mono);text-transform:uppercase}
+.hcard2 .scap b{font-weight:400;font-size:16px}
+.mk{position:absolute;inset:0;padding:12vh calc(var(--space-6) + 48px) 8vh calc(var(--space-6) + 40px);display:grid;grid-template-rows:auto 1fr auto;gap:var(--space-6);z-index:4}
+.mk .body{max-width:48ch}
+.steps{width:100%;height:100%;overflow:visible}
+.sline{fill:none;stroke:var(--event);stroke-width:3}
+.sdot rect{fill:var(--ink)}.sdot.so rect{fill:var(--tape)}
+.sdot text{fill:var(--ink);font:13px var(--font-mono)}
+.sdot.so text{fill:var(--tape)}
+.nums{position:absolute;inset:0;z-index:4}
+.nb{position:absolute;font-family:var(--font-mono);font-size:clamp(44px,7vw,120px);line-height:1;letter-spacing:-.04em;color:#e4e2dc;font-variant-numeric:tabular-nums}
+.nb.tape{background:var(--tape);color:#000;padding:4px 12px}
+.yr{position:absolute;right:calc(var(--space-6) + 48px);bottom:var(--space-8);z-index:5;width:min(360px,44vw);color:#e4e2dc}
+.cols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;height:160px;align-items:end}
+.col{display:flex;flex-direction:column;align-items:stretch;height:100%;font:12px/16px var(--font-mono)}
+.col .ct{flex:1;display:flex;align-items:flex-end;border-bottom:1px solid #e4e2dc}.col .ct i{display:block;width:100%;height:0;background:var(--event)}
+.col .cv{text-align:center}.col .cl{text-align:center;margin-top:4px}
+.film{inset:auto 0 0 0;height:auto;display:flex;gap:var(--space-2);padding:0 calc(var(--space-6) + 48px) var(--space-12) calc(var(--space-6) + 40px);pointer-events:auto;justify-content:flex-end}
+.vph{width:220px;aspect-ratio:16/9;background:#000;border:1px solid #e4e2dc;color:#e4e2dc;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;font:12px/16px var(--font-mono);text-transform:uppercase}
+.vph b{font-weight:400;font-size:18px}
+.fthumb{position:relative;width:96px;aspect-ratio:16/9;overflow:hidden;flex:none;align-self:flex-end}
+.fthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity var(--motion-instant,80ms)}
+.fthumb:hover img{opacity:1}
+.alist{list-style:none;margin:var(--space-3) 0 0;padding:0;display:grid;gap:8px}
+.alist li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid currentColor;padding-top:8px}
+.alist b{font:var(--text-ui);font-weight:600}
+.kvwrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:76vh;z-index:3}
+.kvwrap img{height:100%;width:auto;display:block;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.tvwrap{position:absolute;inset:8vh 0 16vh;display:flex;align-items:center;justify-content:center;z-index:3}
+@media(max-width:900px){
+ .fl .poster{right:50%;transform:translate(50%,-62%);height:46vh;max-width:80vw}
+ .flipinfo{top:auto;bottom:18vh;transform:none;max-width:calc(100% - 4rem)}
+ .flipnum{font-size:88px}
+ .lu{grid-template-columns:1fr;padding:10vh var(--space-6) 22vh}.lunum{text-align:left;font-size:96px}
+ .side,.yr{left:var(--space-4);right:var(--space-4);width:auto;bottom:var(--space-6)}
+ .fxshow.hpanel{left:var(--space-6);right:auto;top:auto;bottom:34%;width:min(300px,calc(100% - 3rem))}
+ .bigdata{gap:var(--space-6);left:var(--space-6);top:10%}
+ .nb{font-size:44px}.nb[style]{left:6%!important}
+ .film .fthumb{display:none}.kvwrap{height:58vh}.hcard{width:min(280px,78vw)}.hcard img{display:none}
+ .sdot text{font-size:20px}}
+@media(max-width:900px){.ed,.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.wrap{padding:0 var(--space-4)}.sec{padding:var(--space-12) 0}.hero .bit{height:56vh}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.bit canvas{clip-path:none}}
+/* vibe van Ricks homepage: wit, JetBrains Mono, grijs, zwarte badges, haakse knoppen */
+:root,[data-theme="paper"]{--ground:#fff;--ground-raised:#f4f4f4;--ink:#0d0d0d;--ink-muted:#6b6b6b;--grain:#8a8a8a;--line:#d6d6d6;--line-strong:#0d0d0d;--label:#0d0d0d;--on-label:#fff;--bg:#fff;--grey:#8a8a8a;--tape:#0d0d0d;--on-tape:#fff;--focus:#0d0d0d;
+ --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--font-sans:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+[data-theme="night"]{--ground:#0d0d0d;--ground-raised:#1a1a1a;--ink:#fff;--ink-muted:#a3a3a3;--line:#2e2e2e;--line-strong:#fff;--label:#fff;--on-label:#0d0d0d;
+ --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--font-sans:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+body{background:#fff;font-family:"JetBrains Mono",ui-monospace,monospace}
+.dxl,.dl,.dm,.ctitle,.flipnum,.lunum,.nb,.bigdata div{font-weight:500}
+.dxl,.dl,.dm{letter-spacing:-.01em}
+.pe-btn{border-radius:0!important;font-family:var(--font-mono)!important;text-transform:uppercase;letter-spacing:.04em;border-width:1.5px!important}
+.pe-btn-tape{background:var(--ink)!important;color:var(--ground)!important;border-color:var(--ink)!important}
+.pe-btn-tape:hover{background:var(--ground)!important;color:var(--ink)!important}
+.sq{display:inline-flex;align-items:center;justify-content:center;font:500 13px/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);background:var(--ground);color:var(--ink);text-decoration:none;cursor:pointer;border-radius:0}
+.sq:hover,.sq.dark{background:var(--ink);color:var(--ground)}.sq.dark:hover{background:var(--ground);color:var(--ink)}
+.badge{display:inline-block;background:var(--ink);color:var(--ground);font-weight:800;line-height:1;padding:.3em .38em .26em;text-transform:uppercase;white-space:nowrap}
+.mhead{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px clamp(20px,2.6vw,56px);mix-blend-mode:difference;color:#fff;pointer-events:none}
+.mhead a{pointer-events:auto;color:#fff;text-decoration:none;font:500 13px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase}
+.mlogo{font-weight:800!important;font-size:15px!important}
+.mnav{display:flex;align-items:center;gap:22px}
+.mnav a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
+.mnav .sq{background:transparent;border-color:#fff;color:#fff}.mnav .sq:hover{background:#fff;color:#000}
+.carroot{position:relative}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-12);align-items:end;border-top:1.5px solid var(--ink);padding-top:var(--space-8)}
+.widx{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:var(--space-8);align-items:start}
+.wlist{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.wrow{display:grid;grid-template-columns:3ch minmax(0,1fr) 5ch minmax(0,auto) 9ch;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.wrow .wt{font-size:clamp(18px,2vw,28px);font-weight:500;letter-spacing:-.01em}
+.wrow .wn,.wrow .wy{color:var(--grey)}.wrow .wa{text-align:right;color:var(--grey)}
+.wrow .badge{font-size:12px}
+a.wrow:hover,a.wrow:focus-visible{background:var(--ink);color:#fff;outline:none}
+a.wrow:hover .badge,a.wrow:focus-visible .badge{background:#fff;color:var(--ink)}
+.wrow.off{opacity:.55}
+.wprev{position:sticky;top:96px;aspect-ratio:4/5;background:#f1f1f1;overflow:hidden}
+.wprev .ph,.carroot .ph{position:absolute;inset:0;background-image:radial-gradient(#bdbdbd 32%,transparent 34%);background-size:9px 9px;display:grid;place-items:center}
+.wprev .ph span{background:#fff;padding:4px 8px;font-size:11px;letter-spacing:.1em;color:var(--grey)}
+.ev{--bitbg:#ececec}
+@media(max-width:900px){.intro,.widx{grid-template-columns:minmax(0,1fr)}.wprev{display:none}.wrow{grid-template-columns:3ch minmax(0,1fr) auto;row-gap:6px}.wrow .wy{grid-column:3}.wrow .wv{grid-column:2}.wrow .wa{display:none}.mnav a:not(.sq){display:none}}
+#cwipe{position:fixed;inset:0;z-index:100;background:#0d0d0d;color:#fff;pointer-events:none;visibility:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,2.6vw,56px) clamp(20px,2.6vw,56px) clamp(28px,8vh,100px)}
+#cwipe.in{visibility:visible;pointer-events:auto;animation:cwin .5s steps(10) both}
+#cwipe.out{visibility:visible;animation:cwout .55s steps(11) both}
+@keyframes cwin{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes cwout{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 100% 0 0)}}
+#cwipe .cw-m{font:500 13px/1 "JetBrains Mono",monospace;letter-spacing:.08em;color:#8a8a8a;margin-bottom:18px;text-transform:uppercase}
+#cwipe .cw-t{font:500 clamp(40px,8vw,140px)/1 "JetBrains Mono",monospace;letter-spacing:-.01em;text-transform:uppercase}
+.dpanel .dlogo{position:relative;aspect-ratio:4/3;overflow:hidden;background:#111;border-bottom:1px solid #000}
+.dpanel .dlogo::before{content:'';position:absolute;inset:-25%;background:var(--limg) center/cover no-repeat;filter:blur(28px) saturate(1.1);opacity:.9}
+.dpanel .dlogo img{position:relative;display:block;width:100%;height:100%;object-fit:contain;padding:10%}
+/* ---------- vaste eventpagina-secties ---------- */
+.snum{font:500 12px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--grain)}
+.shead{display:grid;grid-template-columns:5ch minmax(0,1fr);column-gap:var(--space-6);row-gap:var(--space-2);align-items:baseline;border-top:1.5px solid var(--ink);padding-top:var(--space-6);margin-bottom:var(--space-12)}
+.shead .dl{margin:0}.shead .ssub{grid-column:2;margin:0;font:13px/1.6 var(--font-mono);color:var(--ink-muted);max-width:64ch;text-transform:uppercase;letter-spacing:.03em}
+.slot{display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:120px;padding:var(--space-6);border:1.5px dashed var(--grain);background-image:radial-gradient(color-mix(in srgb,var(--grain) 45%,transparent) 30%,transparent 33%);background-size:9px 9px;color:var(--ink)}
+.slot b{font:700 12px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;background:var(--ground);align-self:flex-start;padding:5px 7px}
+.slot span{font:12px/1.4 var(--font-mono);text-transform:uppercase;letter-spacing:.04em;background:var(--ground);align-self:flex-start;padding:3px 7px;color:var(--ink-muted)}
+.kv2{display:grid;grid-template-columns:11ch minmax(0,1fr);gap:var(--space-4);padding:10px 0;border-bottom:1px solid var(--line);font:13px/1.5 var(--font-mono);text-transform:uppercase;letter-spacing:.03em}
+.kv2>span{color:var(--grain)}.kv2>b{font-weight:500}
+.cgrid{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--space-12);align-items:center;padding:0 calc(var(--space-6) + 56px);z-index:3;color:#fff}
+.cgrid .kv2{border-color:rgba(255,255,255,.2)}.cgrid .kv2>span{color:#9a9a9a}
+.cside .slot{min-height:auto;padding:var(--space-3);border-color:#777;background-image:none}.cside .slot b,.cside .slot span{background:#fff;color:#0d0d0d}
+.moodhead{position:absolute;left:calc(var(--space-6) + 56px);top:12vh;z-index:4;color:#fff;display:flex;gap:var(--space-6);align-items:baseline}
+.moodtrack{top:24vh}
+.mfr{margin:0;height:100%;flex:none;position:relative}
+.mfr img{height:100%;width:auto;display:block}
+.mfr figcaption{position:absolute;left:0;bottom:-22px;font:11px/1 var(--font-mono);letter-spacing:.08em;color:#9a9a9a}
+.palcard{flex:none;align-self:center;width:340px;background:#fff;color:#0d0d0d;padding:var(--space-6);display:flex;flex-direction:column;gap:10px;margin-right:12vw}
+.palcard .lbl{color:#0d0d0d}
+.palrow{display:grid;grid-template-columns:22px 8ch minmax(0,1fr) 4ch;gap:10px;align-items:center;font:12px/1 var(--font-mono)}
+.palrow i{width:22px;height:22px;display:block;border:1px solid #0d0d0d}
+.palbar{height:10px;background:#eee;display:block}.palbar em{display:block;height:100%;width:0}
+.palrow b{font-weight:500;text-align:right}
+.proc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center}
+.road{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--space-6);padding-top:var(--space-8)}
+.roadline{position:absolute;left:0;right:0;top:0;width:100%;height:3px;overflow:visible}
+.roadline line{stroke:var(--ink);stroke-width:3;vector-effect:non-scaling-stroke}
+.rstep{position:relative;opacity:0;transform:translateY(10px);transition:opacity .3s steps(3),transform .3s steps(3)}
+.rstep.on{opacity:1;transform:none}
+.rdot{position:absolute;left:0;top:calc(-1 * var(--space-8) - 6px);width:14px;height:14px;background:var(--ink);display:block}
+.rstn{display:block;font:700 12px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:var(--space-3)}
+.rstep p{font:13px/1.6 var(--font-mono);margin:0;color:var(--ink-muted)}
+.rstep .slot{min-height:80px;padding:var(--space-3)}
+.pgrid .kvwrap{left:36%}
+.pside{position:absolute;right:calc(var(--space-6) + 56px);top:50%;transform:translateY(-50%);width:min(360px,30vw);z-index:4;color:#fff;background:rgba(13,13,13,.72);padding:var(--space-6);backdrop-filter:blur(6px)}
+.pside .kv2{border-color:rgba(255,255,255,.2)}.pside .kv2>span{color:#9a9a9a}
+.swrow{display:flex;height:22px;margin-top:var(--space-6);border:1px solid #fff}
+.swrow i{display:block}
+.names.inkn{margin:0 0 var(--space-12)}.names.inkn li{font-size:clamp(28px,5vw,72px);font-weight:500}
+.acards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--space-6)}
+.acards figure{margin:0;position:relative}.acards img{width:100%;display:block;border:1.5px solid var(--ink)}
+.acards figcaption,.mcode{font:11px/1 var(--font-mono);letter-spacing:.08em;color:var(--grain);margin-top:8px;display:block}
+.phones{display:flex;gap:var(--space-6);overflow-x:auto;padding-bottom:var(--space-4);scroll-snap-type:x mandatory}
+.phone{flex:none;width:min(240px,62vw);scroll-snap-align:start}
+.phone .scr{aspect-ratio:9/16;border:1.5px solid #fff;border-radius:22px;overflow:hidden;background:#111;padding:8px}
+.phone .scr img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block}
+.phone .lbl{display:block;margin-top:10px}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:var(--space-8)}
+.xcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:var(--space-4);border-top:1.5px solid var(--ink);padding-top:var(--space-6)}
+.xstage{grid-row:1/3;min-height:300px;display:grid;place-items:center;background:#f1f1f1}
+.xmeta code{font:11px/1 var(--font-mono);letter-spacing:.08em;color:var(--grain)}.xmeta b{display:block;font:500 20px/1.2 var(--font-mono);text-transform:uppercase;margin:6px 0}
+.xmeta p{font:13px/1.6 var(--font-mono);margin:0;color:var(--ink-muted)}
+.xanim .slot{min-height:140px}.xanim video{width:100%;display:block}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-12);align-items:start}
+.tgrid .kv2{border-color:#2e2e2e}
+.vidslot{position:relative;aspect-ratio:16/9;background:#111;display:grid;place-items:center;overflow:hidden}
+.vidslot .slot{background-image:none;border-color:#555;min-height:auto}.vidslot .slot b,.vidslot .slot span{background:#fff;color:#0d0d0d}
+.masonry{columns:3 260px;column-gap:var(--space-4)}
+.mfig{display:block;width:100%;margin:0 0 var(--space-4);padding:0;border:0;background:none;cursor:zoom-in;break-inside:avoid;position:relative;text-align:left}
+.mfig img{width:100%;display:block;filter:grayscale(1) contrast(1.05);transition:filter .2s steps(2)}
+.mfig:hover img,.mfig:focus-visible img{filter:none}
+.mfig .mcode{position:absolute;left:8px;top:8px;margin:0;background:#0d0d0d;color:#fff;padding:4px 6px}
+.lbx{position:fixed;inset:0;z-index:60;background:rgba(13,13,13,.94);display:grid;place-items:center;padding:5vh 5vw}
+.lbx img{max-width:100%;max-height:82vh;display:block;cursor:pointer}
+.lbxbar{position:absolute;left:5vw;right:5vw;bottom:3vh;display:flex;justify-content:space-between;align-items:center;color:#fff;font:12px/1 var(--font-mono);letter-spacing:.08em}
+.lbxbar .sq{background:#fff;color:#0d0d0d;border-color:#fff}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr;padding:0 var(--space-6);align-content:center;gap:var(--space-6)}.road{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--space-12)}.rdot{top:-20px}.roadline{display:none}.pgrid .kvwrap{left:50%;height:58vh;top:42%}.pside{left:var(--space-6);right:var(--space-6);top:auto;bottom:4vh;transform:none;width:auto;padding:var(--space-4)}.pside .kv2{display:none}.xcard,.tgrid{grid-template-columns:1fr}.xstage{grid-row:auto}.palcard{width:280px}.moodhead{left:var(--space-6)}}
+/* ---------- telefoon: scènes worden gewone secties onder elkaar, niets meer absoluut over elkaar ---------- */
+@media (max-width:760px){
+  .scene{height:auto!important}
+  .stage{position:relative;height:auto;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:var(--space-6);padding:96px var(--space-4) var(--space-12)}
+  .stage>*:not(.bgl):not(.scrim):not(.cross):not(.hud):not(.scan):not(video):not([style*="absolute"]){position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;width:auto!important;max-width:100%!important;z-index:3;margin:0}
+  .stage .hud,.stage .cross{opacity:.5}
+  .hud .t{display:none}
+  .rail,.vtext{display:none!important}
+  .ctitle{font-size:clamp(40px,13vw,64px)!important;overflow-wrap:anywhere}
+  .dxl,.dl{overflow-wrap:anywhere}
+  .dl{font-size:clamp(24px,7vw,34px)}
+  .hpanel{order:-1}
+  .cgrid,.lu{display:flex!important;flex-direction:column;gap:var(--space-6);padding:0!important}
+  .cgrid .dl{max-width:none!important}
+  .moodhead{order:-1}
+  .hscroll{height:62svh;overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--space-4))!important;max-width:none!important;width:100vw!important}
+  .htrack{transform:none!important;padding:0 var(--space-4)!important;gap:var(--space-4)}
+  .htrack>*{scroll-snap-align:start}
+  .palcard{width:78vw;margin-right:var(--space-4)}
+  .proc{padding:0!important}
+  .road{grid-template-columns:minmax(0,1fr)!important;row-gap:var(--space-8);padding-top:0}
+  .rdot{position:static;margin-bottom:var(--space-2)}
+  .kvwrap{height:auto!important}
+  .kvwrap img{width:100%;height:auto;max-height:70svh;object-fit:contain}
+  .pgrid{display:flex;flex-direction:column;gap:var(--space-6)}
+  .pside{background:rgba(13,13,13,.8);padding:var(--space-4)!important}
+  .pside .kv2{display:grid!important}
+  .hot .hcard{width:min(240px,70vw)}
+  .flipinfo,.hpanel{max-width:100%!important}
+  .names li{font-size:clamp(22px,7vw,32px)!important}
+  .band{padding:var(--space-12) 0}
+  .shead{grid-template-columns:minmax(0,1fr);margin-bottom:var(--space-8)}.shead .ssub{grid-column:1}
+  .kv2{grid-template-columns:9ch minmax(0,1fr)}
+  .xcard{grid-template-columns:minmax(0,1fr)}.xstage{min-height:240px}
+  .masonry{columns:2 140px}
+  .acards{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+  .nextin .dxl{font-size:clamp(32px,10vw,56px)}
+  .mhead{padding:12px var(--space-4)}
+  .mnav .sq{min-height:36px;padding:0 10px;font-size:11px}
+}
+@media (max-width:760px){
+  .stage{min-height:0;justify-content:center;padding-top:88px;padding-bottom:var(--space-12)}
+  .scene[data-chap="0"] .stage{min-height:100svh;justify-content:flex-end}
+  .stage .fxshow:not(.frames),.stage .kvwrap,.stage .pside,.stage .cgrid,.stage .proc,.stage .moodhead,.stage .hscroll,.stage .lu,.stage .flipinfo,.stage .ctitle,.stage .nums,.stage .nb,.stage .bigdata,.stage .yr,.stage .tline,.stage .vhead,.stage .side,.stage .ppanel,.stage .tvwrap,.stage .plate,.stage .marq,.stage .mk,.stage .hpanel{position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;width:auto!important;max-width:100%!important;margin:0!important}
+  .stage .fxshow{opacity:1;pointer-events:auto}
+  .stage .kvwrap>.fxshow{position:absolute!important;inset:0!important;pointer-events:none}
+  .stage .kvwrap>.fxshow .hot{pointer-events:auto}
+  .stage .kvwrap{display:block;align-self:center}
+  .stage .hscroll{width:100vw!important;max-width:none!important;margin:0 calc(-1 * var(--space-4))!important}
+  .stage .nums{display:flex;flex-wrap:wrap;gap:var(--space-6)}
+  .stage .bigdata{flex-wrap:wrap;gap:var(--space-6)}
+  .stage .flip{position:relative!important;inset:auto!important;height:62svh;flex:none}
+  .stage .fl .poster{right:auto;left:50%;transform:translate(-50%,-50%);max-width:88vw;height:56svh}
+  .stage .mk{display:flex;flex-direction:column;padding:0!important}
+  .stage .marq{margin:0 calc(-1 * var(--space-4))!important}
+  .stage .tvwrap{min-height:50svh}
+  .cgrid .snum{display:block}
+  .cside{display:flex;flex-direction:column}
+  .cside .slot{padding:var(--space-3)}
+  .hpanel .dpanel{max-width:320px}
+}
+.nextt .dxl{display:inline;background:#0d0d0d;color:#fff;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.15}
+.nextt .lbl{display:table;margin-left:auto;margin-right:auto;background:#0d0d0d;color:#fff;padding:4px 6px;margin-bottom:8px}
+.cgrid .snum,.moodhead .snum{color:#fff;opacity:.8}
+@media (max-width:760px){.hot .hl{display:none}.hot .hcard{left:auto;right:0}}
+@media (max-width:760px){.stage .hot{display:none}.stage .kvwrap .hot{display:block}}
+@media (max-width:760px){.stage .bgl.ss19{position:relative;inset:auto;height:34svh;width:auto;margin:0 calc(-1 * var(--space-4))}.scene:has(.ss19) .stage{background:var(--event)}}
+@media (max-width:760px){main>.sec:first-child,main>section.sec:first-of-type{padding-top:96px}.pe-footer-legal{flex-direction:column;gap:4px}}
+@media (max-width:760px){.pe-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.pe-seg-btn{border-bottom:1px solid var(--line-strong)!important;border-left:0!important;text-align:left}.pe-seg-btn:nth-child(odd){border-right:1px solid var(--line-strong)!important}}
+@media (max-width:760px){.xstage{overflow:hidden;padding:var(--space-6) 0}}
+/* ---------- leesbaarheid ---------- */
+/* grijs voor tekst: minstens 5,7:1 op wit */
+:root,[data-theme="paper"]{--grey:#5f5f5f;--ink-muted:#555555}
+.carroot{--grey:#5f5f5f}
+.snum,.acards figcaption,.mcode,.xmeta code,.mfr figcaption{color:var(--ink-muted)}
+[data-theme="night"] .snum,.cgrid .snum,.moodhead .snum,.pside .snum{color:#d6d6d6;opacity:1}
+.mfr figcaption{color:#cfcfcf}
+.wrow.off{opacity:1}.wrow.off .wt{color:#555}.wrow.off .badge{background:#555}
+.wprev .ph span{color:#0d0d0d}
+/* header en hoofdstukbalk: vaste achtergrond in plaats van een kleurmenging die op foto's wegvalt */
+.mhead{mix-blend-mode:normal;background:#fff;color:#0d0d0d;border-bottom:1.5px solid #0d0d0d;pointer-events:auto}
+.mhead a{color:#0d0d0d}
+.mnav .sq{border-color:#0d0d0d;color:#0d0d0d;background:#fff}.mnav .sq:hover{background:#0d0d0d;color:#fff}
+.rail{mix-blend-mode:normal;background:rgba(13,13,13,.86);color:#fff;padding:10px 6px}
+/* tekst op foto's: donkere band of schaduw eronder */
+.stage .scrim,.scrim{background:linear-gradient(rgba(0,0,0,.55),transparent 26%,transparent 48%,rgba(0,0,0,.78))}
+.ctitle{color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.45),0 6px 40px rgba(0,0,0,.6)}
+[data-theme="night"] .stage .dxl,[data-theme="night"] .stage .dl,[data-theme="night"] .stage .dm,[data-theme="night"] .stage .lead,.nb,.bigdata div,.flipinfo .dl,.flipinfo .lead,.cgrid .dl,.cgrid .lead{text-shadow:0 1px 3px rgba(0,0,0,.55),0 4px 30px rgba(0,0,0,.55)}
+.nb small,.nums small,.bigdata small,.stage .lbl,.vtext,.tline .lbl,.yr .lbl,.stickcap,.stage .hl span,.stage .hl code{background:rgba(13,13,13,.78);color:#fff!important;padding:3px 6px;display:inline-block;width:auto;opacity:1!important;text-shadow:none}
+.hl{color:#fff;text-shadow:none}
+.t4l{text-shadow:none}.t4l>*{background:rgba(13,13,13,.8);color:#fff;padding:2px 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.tile .dm,.t4 .dm{background:rgba(13,13,13,.8);color:#fff;padding:2px 8px;display:inline}
+.ss19~.flipinfo .dxl,.ss19~.flipinfo .lead{background:var(--event);display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .15em;text-shadow:none}
+/* minimale lettergrootte in de componenten */
+.pe-frames-labels span,.pe-ann-cap,.pe-photo-idx,.pe-sheet-n,.pe-bill-sub{font-size:11px}
+.pe-slide .pe-caption-hint{font-size:max(11px,2.2cqw)}.pe-slide .pe-ann-cap{font-size:max(11px,1.8cqw)}
+.pe-slide .pe-photo-credit{font-size:max(11px,1.8cqw)}.pe-slide .pe-tag{font-size:max(11px,2.3cqw)}.pe-slide-meta{font-size:max(11px,2.3cqw)}
+.pe-slide-title{text-shadow:0 1px 3px rgba(0,0,0,.5),0 4px 24px rgba(0,0,0,.5)}
+.lead,.body,p{line-height:1.6}
+@media (max-width:760px){.kv2{font-size:12.5px}.rstep p,.xmeta p{font-size:14px}}
+.bigdata>div,.nb,.flipnum,[data-flip-name],[data-flip-meta],.hbars,.tile .cap b{background:rgba(13,13,13,.84);color:#fff;padding:.08em .22em;text-shadow:none!important;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.flipnum small{color:#d6d6d6}
+.nb.tape{background:var(--tape);color:var(--on-tape)}
+.hbars{padding:var(--space-3) var(--space-4)}
+.nb small,.nums small,.bigdata small,.stage .lbl,.vtext,.tline .lbl,.yr .lbl,.stickcap,.stage .hl span,.stage .hl code{background:rgba(13,13,13,.9)}
+[data-theme="night"] .snum,.cgrid .snum,.moodhead .snum,.pside .snum{color:#f0f0f0;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.pe-sig-stage.is-night .pe-frames-labels span.is-hub{background:#fff;color:#0d0d0d}
+.tly>span,.tly>b,.tly>small,.lunum small,.marq{background:rgba(13,13,13,.88);color:#fff}
+.tly>span,.tly>b,.tly>small,.lunum small{padding:2px 5px;display:inline-block}
+.pe-slide .pe-mark{font-size:max(11px,2.6cqw)}.pe-slide .pe-caption-bar{font-size:max(11px,2.5cqw)}
+[data-theme="night"] .kv2>span,.cgrid .kv2>span,.pside .kv2>span,.tgrid .kv2>span{color:#c8c8c8}
+</style>
+</head>
+<body>
+<div id="root" class="pe-root"><div class="wrap sec"><h1 class="dxl">PRJCT EVENTS</h1></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="components/bundle.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="carousel.js"></script>
+<script>
+{
+const P = window.PE, h = React.createElement, F = React.Fragment;
+const MAIL = 'rick@prjct.agency';
+const PH = {dans:'assets/photos/pb-dansvloer-oranje.jpg', bril:'assets/photos/pb-zonnebril-groen.jpg', spk:'assets/photos/pb-speaker-roze.jpg'};
+const SIG = {lc:'assets/sig/pb-loyaltycard-voor.png', dollar:'assets/sig/pb-dollar-sticker.png', traan:'assets/sig/pb-sticker-traanplaat.png'};
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Bit: een foto als 1-bit bitmap die rij voor rij in beeld komt. ev = zwart op de eventkleur. */
+function Bit({src, alt, pixel = 4, ev, orig, contrast = 1.3, style}) {
+  const box = React.useRef(null), cv = React.useRef(null);
+  const [on, setOn] = React.useState(still);
+  React.useEffect(() => {
+    const el = box.current, c = cv.current; if (!el || !c) return;
+    const draw = () => {
+      const fg = ev ? '#3d3d3d' : (getComputedStyle(el).getPropertyValue('--ink').trim() || '#000');
+      const ctx = c.getContext('2d'); ctx && ctx.clearRect(0, 0, c.width, c.height);
+      P.bitmap(c, src, {pixel, fg, contrast});
+    };
+    draw();
+    const ro = new ResizeObserver(() => draw()); ro.observe(el);
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { setOn(true); io.disconnect() } }, {threshold:.15}); io.observe(el);
+    return () => { ro.disconnect(); io.disconnect() };
+  }, [src, pixel, ev]);
+  return h('div', {ref:box, className:'bit' + (ev ? ' ev' : '') + (on ? ' on' : '') + (orig ? ' orig' : ''), style, role:'img', 'aria-label':alt},
+    h('img', {src, alt:'', loading:'lazy'}), h('canvas', {ref:cv, 'aria-hidden':true}));
+}
+const Tile = ({href, src, alt, name, meta, ev, wide}) => h('a', {className:'tile' + (wide ? ' wide' : ''), href},
+  h(Bit, {src, alt, ev}), h('div', {className:'cap'}, h('b', null, name), h('span', {className:'lbl'}, meta)));
+
+/* Edities van Presented By: alleen wat klopt, de rest staat er als nog aan te vullen */
+const TODO = 'Nog aanvullen.';
+const ED = [
+ {id:'kingsnight', name:'Kingsnight', code:'Special', when:'Koningsnacht 2024', venue:'Effenaar', year:'2024', img:'kingsnight',
+  concept:'Koningsnacht in de Effenaar, samen met Boolin’. Alles in goud reliëf: kronen, ornamenten en gegraveerde letters. De kaartverkoop werd een verhaal op zich, met een story voor elke fase.',
+  lineup:'YDNAS, Lawson, Teekay, Boolin’ en LesFleursDuMal, gehost door iCEJUSTFLEXIN’.',
+  visuals:'Goud reliëf met kronen en barokke kaders, gegraveerde displayletters, co-branding Pb × Boolin’.',
+  assets:'Line-up story, zes artist visuals en tien stories voor de ticketfases, als GIF en MP4.',
+  aankleding:'Backdrop-visuals op de schermen in de zaal; goud als rode draad van story tot zaal.',
+  content:'Ticket start, ticket live, fase 1 live, early bird uitverkocht, fase 2 en 3 uitverkocht, eerste namen, zes ticket-updates, laatste info en een eventvideo.'},
+ {id:'hoopcup', logo:'pb-hoopcup', name:'Hoop Cup', code:'Special', when:'9 december 2023', venue:'Klokgebouw', year:'2023', img:'hoopcup', credit:'Maarten Groot',
+  concept:'De eerste Hoop Cup in Eindhoven, met 3x3 Unites en de Krajicek Foundation. Wij waren culturele partner en brachten de cultuur rond het toernooi, van muziek tot mode.',
+  lineup:'Alex, Lawson, YDNAS en LesFleursDuMal, gehost door iCEJUSTFLEXIN’.',
+  visuals:'Merkbeeld van Presented By naast de huisstijl van het 3x3-toernooi.',
+  assets:'Foto’s van spelers en publiek, eventvideo door Problemseason.',
+  aankleding:'Een barber op locatie, 3D-projectie, custom fashion, kledingreparatie en custom basketballs.',
+  content:'Foto’s op de dag zelf en videobeelden na afloop.'},
+ {id:'area51', name:'Area 51', code:'Editie 9', when:'17 juni 2023', venue:'HAVEN, Dynamo', year:'2023', img:'pb9-story',
+  concept:'De eerste editie in HAVEN bij Dynamo. Twee weken vooraf aangekondigd, onze kortste aanloop, en toch ruim 200 bezoekers. Beeld van gescheurd papier, tape en halftone.',
+  lineup:'YDNAS, LesFleursDuMal, Yare, Gioray en El Mone.',
+  visuals:'Verweerde condensed letters, een rode tape-streep, gescheurd papier en halftone-foto’s.',
+  assets:'Eventbanner, aankondiging, vijf artiestposters met lege templates en drie stories.',
+  aankleding:'Een neon Pb-letter in de dj-booth en projectie op de muur erboven.',
+  content:'Aankondiging veertien dagen vooraf, artiestposts per act en drie stories met zaalbeeld in de laatste week.'},
+ {id:'nye', logo:'pb-nye', name:'New Years Eve', code:'Editie 7', when:'31 dec 2022 tot 1 jan 2023', venue:'Oude Rechtbank', year:'2022', img:'nye-cover', status:'Uitverkocht',
+  concept:'Alle drie de zalen van de Oude Rechtbank, elk met een eigen genre en identiteit, en een line-up van achttien namen. Uitverkocht.',
+  lineup:'DON1ON, Q’n, Krijger, Laylo, Rxck Lee, YDNAS, Law$on, DaarIsAlex, Yare, Collin Jaxx, iCEJUSTFLEXIN’, Gioray, Aristoteles, JFRY, Oasis, Assis, Sniff en Byster.',
+  visuals:'Chroom bubbelletters op een iriserend violet-blauw verloop met grain.',
+  assets:'Line-up cover, info-stories voor dag 1 en dag 2, achttien artist cards en per zaal een eigen visual.',
+  aankleding:'Drie zalen met elk een eigen block-identiteit (B, C en L) en een backdrop-video met Leverage.',
+  content:'Line-up video, zaal-teasers voor club, hiphop en house, een Leverage-video en info-stories.'},
+ {id:'pb6', logo:'pb6', name:'Presented By #6', code:'Editie 6', when:'26 november 2022', venue:'Oude Rechtbank', year:'2022', img:'pb6-lawson',
+  concept:'Geel op betongrijs, met een nieuw bubbel-graffitilogo en halftone-portretten met gescheurde randen. Een groepsticket haalde vrienden samen naar binnen.',
+  lineup:'YDNAS, JFRY, Lawson en Toxic Joy. Rest nog aanvullen.',
+  visuals:'Bubbel-graffitilogo, halftone-portretten, een blok per artiest met genre.',
+  assets:'Artist cards, het groepsticket (vijf kaarten, één gratis) en een winactie-story.',
+  aankleding:TODO,
+  content:'Groepsticketactie in de voorverkoop, artist cards in de aanloop en een winactie in stories.'},
+ {id:'pb5', name:'Presented By #5', code:'Editie 5', when:'3 september 2022', venue:'Oude Rechtbank', year:'2022', img:'ed/pb5-announce',
+  concept:'Een nazomereditie in de Oude Rechtbank met hiphop, R&B en underground. Het beeld lijkt op een oud beeldscherm: een grof pixelraster over een zacht verloop.',
+  lineup:TODO,
+  visuals:'Een pixelraster als op een oud scherm, smalle zware kapitalen, een verloop van groen naar blauw.',
+  assets:'Aankondigingspost, aankondigingsstory en vier story-achtergronden.',
+  aankleding:TODO,
+  content:'Aankondiging in post en story, daarna stories op dezelfde achtergronden.'},
+ {id:'pb4', name:'R&B, hiphop, underground', code:'Editie 4', when:'22 juli 2022', venue:'Oude Rechtbank', year:'2022', img:'pb4-timetable',
+  concept:'De zomereditie in de Oude Rechtbank, verdeeld over een Main en een Club. Grijstinten, een glazen Pb-monogram en zachte organische vormen.',
+  lineup:'Lawson, YDNAS, Toxic Joy, JFRY, PRJCT Soundsystem, Zendy en Ari Bangsma, gehost door Hooge.',
+  visuals:'Grijstinten met organische vormen, smalle displayletter voor namen.',
+  assets:'Timetable per uur en een line-up animatie voor stories.',
+  aankleding:TODO,
+  content:'Line-up story in de week ervoor, timetable op de dag zelf.'},
+ {id:'tloy', name:'The Life Of Ye', code:'Editie 3', when:'30 april 2022', venue:'Oude Rechtbank', year:'2022', img:'tloy',
+  concept:'Een avond rond het werk van Kanye West. Eén aardetint, één zwarte vorm en een eigen set videovisuals voor het scherm achter de dj.',
+  lineup:TODO,
+  visuals:'Aardetint met een gekanteld zwart object, vette kapitalen als compositie, geen foto’s.',
+  assets:'Hoofdposter, eventbanner en zeven backdrop-video’s.',
+  aankleding:'Eigen Kanye-videovisuals op het scherm achter de booth.',
+  content:'Poster en banner bij de aankondiging, video’s als rode draad op de avond.'},
+ {id:'cozy', name:'A Cozy Party Vol. 2', code:'Editie 2', when:'15 februari 2020', venue:'Eindhoven', year:'2020', img:'cozy',
+  concept:'Een volle, intieme avond met US en UK hiphop. De poster speelde met A$AP Mob-referenties; op de avond gingen de geldpistolen af boven de dansvloer.',
+  lineup:TODO,
+  visuals:'Flitsfotografie vanuit de menigte, met een vaste cursieve titelplaat op elke foto.',
+  assets:'Poster, promoter-flyer en een fotoreeks van 27 posts.',
+  aankleding:'Geldpistolen die dollarbiljetten de zaal in schoten.',
+  content:'Aftermovie en de fotoreeks na afloop.'},
+ {id:'rodeo', logo:'pb-rodeo', name:'The Rodeo Experience', code:'Editie 1', when:'December 2019', venue:'Eindhoven', year:'2019', img:'rodeo',
+  concept:'De eerste editie. Een thema als kapstok, vastgelegd op analoge film: warm, korrelig en midden in de menigte.',
+  lineup:TODO,
+  visuals:'Analoge film, warme tinten en flitslicht, met de titelplaat PRESENTED BY en de editienaam.',
+  assets:'Eerste affiche en recap-posts.',
+  aankleding:TODO,
+  content:'Fotoreeks op film als recap.'}
+];
+const edRows = ED;
+
+const SERVICES = [
+ {t:'Concept en art direction', x:'Eén thema, vertaald naar beeld, kleur, letter en zaal.'},
+ {t:'Event branding', x:'Posters, artist cards, tickets, stories en een signature item.'},
+ {t:'Productie en techniek', x:'Decor, licht, geluid en projectie, van opbouw tot afbouw.'},
+ {t:'Eventmanagement', x:'Planning, draaiboek, artiesten en de avond zelf.'}
+];
+const STEPS = [
+ {title:'Intake', text:'Wat, voor wie en wanneer.'},
+ {title:'Thema', text:'Eén idee, key visual en plattegrond.', replaces:['Losse moodboards']},
+ {title:'Wereld', text:'Social, drukwerk, tickets en decor in één taal.', replaces:['Los drukwerk']},
+ {title:'De avond', text:'Productie en techniek in eigen hand.', replaces:['Losse leveranciers']},
+ {title:'Verslag', text:'Kaartverkoop, bezoekers en beeld.'}
+];
+const PACKS = [
+ {title:'Thema', code:'Start', meta:'Concept, key visual en plattegrond', value:''},
+ {title:'Wereld', code:'Compleet', meta:'Thema plus alle uitingen en de zaal', value:''},
+ {title:'Editie', code:'Terugkerend', meta:'Elke editie een nieuw thema', value:''},
+ {title:'Uitvoering', code:'Los', meta:'Decor, techniek, opbouw en afbouw', value:''}
+];
+
+const Sec = (p, ...c) => h('section', {className:'sec' + (p.tight ? ' tight' : ''), 'data-theme':p.theme || undefined, id:p.id}, h('div', {className:'wrap'}, ...c));
+const Title = t => h('h2', {className:'dl'}, t);
+const CTA = () => Sec({}, h('div', {className:'row', style:{justifyContent:'space-between'}}, h('h2', {className:'dl', style:{margin:0}}, 'Plan je event'), h(P.Button, {variant:'tape', size:'l', href:'#plan'}, 'Begin')));
+
+/* signature items als object */
+const SIG2 = {vlag:'assets/sig/pb-vlag.png'};
+const OBJ = {
+  lc: (w, f = 'bitmap') => h(P.Card3D, {front:SIG.lc, finish:f, backNode:h(P.CardBack, {object:'Loyalty card', code:'PB_LC_2020'}), width:w, tiltX:16, tiltY:-14, alt:'Presented By loyalty card',
+    frames:[{x:7,y:30,w:15,h:19,code:'LC_01 Chip'},{x:76,y:75,w:18,h:15,code:'LC_03 Merk'}], hub:{x:62,y:12,label:'PB_LC_2020'}}),
+  dollar: (w, f = 'bitmap') => h(P.Card3D, {front:SIG.dollar, cutout:true, finish:f, width:w, ratio:1.598, depth:2, tiltX:22, tiltY:-16, alt:'Sticker met drie PB-dollars'}),
+  traan: (w, f = 'bitmap') => h(P.Card3D, {front:SIG.traan, cutout:true, finish:f, width:w, ratio:0.525, depth:2, tiltX:10, tiltY:-26, alt:'Presented By sticker met traanplaat-textuur'})
+};
+const wall = () => h(P.SignatureWall, {event:'presented-by', items:[
+  {code:'PB_LC_2020', title:'Loyalty card', node:OBJ.lc(210, 'halftone')},
+  {code:'PB_PD_STK', title:'PB-dollar', stage:'event', node:OBJ.dollar(230, 'contour')},
+  {code:'PB_ST_08', title:'Traanplaat-sticker', stage:'night', node:OBJ.traan(110, 'bitmap')},
+  {code:'PB_VL_01', title:'Vlag', node:h(P.Card3D, {front:SIG2.vlag, finish:'bitmap', width:120, ratio:0.56, depth:1, radius:0, tiltX:6, tiltY:-30, controls:false, alt:'Presented By vlag in bitmap'})}]});
+
+const NAMES = [['YDNAS',6],['Lawson',5],['LesFleursDuMal',3],['Gioray',2],['Yare',2],['Toxic Joy',2],['JFRY',3],['iCEJUSTFLEXIN’',3],['Teekay',1],['Boolin’',1],['El Mone',1],['Ari Bangsma',1],['PRJCT Soundsystem',1],['Zendy',1],['Hooge',1],['DON1ON',1],['Q’n',1],['Krijger',1],['Laylo',1],['Rxck Lee',1],['DaarIsAlex',1],['Collin Jaxx',1],['Aristoteles',1],['Oasis',1],['Assis',1],['Sniff',1],['Byster',1],['Alex',1]].sort((a, b) => b[1] - a[1]);
+const KN = ['FIRSTNAMES','TICKETSTART','TICKETLIVE','PHASE1_LIVE','EARLYB_SOLDOUT','PHASE1_SOLDOUT','PHASE2_SOLDOUT','PHASE3_SOLDOUT','100_SOLDOUT','LASTINFO'];
+const EXTRA = {nye:['nye-info','nye-cblock'], pb6:['pb6-ticket'], area51:['pb9-banner']};
+const im = k => 'img/' + k + '.webp';
+const CHRONO = ED.slice().reverse();
+const PER_YEAR = [['2019',1],['2020',1],['2021',0],['2022',5],['2023',2],['2024',1]];
+const VENUES = [['Oude Rechtbank',7,'ongeveer'],['HAVEN, Dynamo',1],['Effenaar',1],['Klokgebouw',1]];
+
+/* ---------- scroll-motor: elke scène krijgt --p van 0 tot 1, onderdelen reageren via data-fx ---------- */
+const phone = () => innerWidth <= 760;
+function useScenes(dep) {
+  React.useEffect(() => {
+    let raf = 0;
+    const map = (p, r) => { if (!r) return p; const ab = r.split(',').map(Number); return Math.max(0, Math.min(1, (p - ab[0]) / (ab[1] - ab[0]))) };
+    const tick = () => {
+      raf = 0; const vh = innerHeight;
+      document.querySelectorAll('.scene').forEach(s => {
+        const r = s.getBoundingClientRect(); if (!phone() && (r.bottom < -vh || r.top > vh * 1.5)) return;
+        const p = still || phone() ? 1 : Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh)));
+        s.style.setProperty('--p', p.toFixed(4));
+        s.querySelectorAll('[data-fx]').forEach(el => {
+          const q = map(p, el.dataset.range), fx = el.dataset.fx;
+          if (fx === 'count') el.textContent = Math.round(+el.dataset.to * q).toLocaleString('nl-NL') + (el.dataset.suf || '');
+          else if (fx === 'bar') el.style.width = (+el.dataset.to * q) + '%';
+          else if (fx === 'col') el.style.height = (+el.dataset.to * q) + '%';
+          else if (fx === 'draw') el.style.strokeDashoffset = String(1 - q);
+          else if (fx === 'reveal') el.style.clipPath = 'inset(0 0 ' + ((1 - q) * 100).toFixed(2) + '% 0)';
+          else if (fx === 'scan') { el.style.top = (q * 100) + '%'; el.style.opacity = q > 0 && q < 1 ? 1 : 0 }
+          else if (fx === 'track' && phone()) el.style.transform = '';
+          else if (fx === 'track') { const w = el.scrollWidth - el.parentNode.clientWidth; el.style.transform = 'translate3d(' + (-Math.max(0, w) * q) + 'px,0,0)' }
+          else if (fx === 'show') el.classList.toggle('on', q > 0);
+          else if (fx === 'flip') {
+            const kids = el.children, n = kids.length, i = Math.min(n - 1, Math.floor(q * n));
+            for (let k = 0; k < n; k++) kids[k].classList.toggle('on', k === i);
+            s.querySelectorAll('[data-flip-num]').forEach(x => x.textContent = String(i + 1).padStart(2, '0'));
+            s.querySelectorAll('[data-flip-name]').forEach(x => x.textContent = kids[i].dataset.name);
+            s.querySelectorAll('[data-flip-meta]').forEach(x => x.textContent = kids[i].dataset.meta);
+            s.querySelectorAll('[data-tick]').forEach(x => x.classList.toggle('on', +x.dataset.tick === i));
+          }
+        });
+      });
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(tick) };
+    addEventListener('scroll', on, {passive:true}); addEventListener('resize', on); tick();
+    const t = setTimeout(tick, 400);
+    return () => { removeEventListener('scroll', on); removeEventListener('resize', on); raf && cancelAnimationFrame(raf); clearTimeout(t) };
+  }, [dep]);
+}
+
+/* ---------- bouwstenen ---------- */
+const Scene = (i, name, len, theme, ...c) => h('section', {className:'scene', 'data-chap':i, 'data-theme':theme || 'night', 'aria-label':name, key:name, style:{height:len + 'vh'}}, h('div', {className:'stage'}, ...c));
+const Band = (i, name, theme, ...c) => h('section', {className:'band', 'data-chap':i, 'data-theme':theme || undefined, 'aria-label':name, key:name}, ...c);
+const W = (...c) => h('div', {className:'wrap'}, ...c);
+const BG = (src, cls) => h('img', {className:'bgl ' + (cls || ''), src, alt:'', 'aria-hidden':true});
+const Cross = () => h('div', {className:'cross', 'aria-hidden':true});
+const Hud = ({tl, tr, bl, br}) => h('div', {className:'hud', 'aria-hidden':true},
+  h('i', {className:'c tl'}), h('i', {className:'c tr'}), h('i', {className:'c bl'}), h('i', {className:'c br'}),
+  tl && h('span', {className:'t tl'}, tl), tr && h('span', {className:'t tr'}, tr), bl && h('span', {className:'t bl'}, bl), br && h('span', {className:'t br'}, br));
+const Panel = ({head, rows, bar, img, logo}) => h('div', {className:'dpanel'},
+  h('div', {className:'dh'}, head), logo ? h('div', {className:'dlogo', style:{'--limg':'url(' + logo + ')'}}, h('img', {src:logo, alt:'Logo van ' + head})) : img && h('img', {src:img, alt:'', className:'dimg'}),
+  rows.map(r => h('div', {className:'dr', key:r[0]}, h('span', null, r[0]), h('b', null, r[1]))),
+  bar && h('div', {className:'dr dbar'}, h('span', null, bar[0]), h('i', null, h('em', {'data-fx':'bar', 'data-to':bar[1], 'data-range':bar[2] || '0.2,0.6'})), h('b', null, bar[1] + '%')));
+const Count = (to, suf, range) => h('span', {'data-fx':'count', 'data-to':to, 'data-suf':suf || '', 'data-range':range || '0,0.5'}, '0');
+const Show = (range, cls, ...c) => h('div', {className:'fxshow ' + (cls || ''), 'data-fx':'show', 'data-range':range}, ...c);
+const Reveal = (base, src, range) => h(F, null, base, h('img', {className:'bgl', src, alt:'', 'aria-hidden':true, 'data-fx':'reveal', 'data-range':range || '0.05,0.55', style:{clipPath:'inset(0 0 100% 0)'}}), h('i', {className:'scan', 'data-fx':'scan', 'data-range':range || '0.05,0.55'}));
+
+function Hot({x, y, t, s, code, thumb}) {
+  const [o, setO] = React.useState(false);
+  return h('div', {className:'hot' + (o ? ' open' : ''), style:{left:x + '%', top:y + '%'}},
+    h('button', {type:'button', className:'hb', 'aria-expanded':o, 'aria-label':(o ? 'Sluit ' : 'Open ') + t, onClick:() => setO(!o)}, o ? '−' : '+'),
+    o ? h('div', {className:'hcard'}, h('div', {className:'hct'}, h('b', null, t), h('span', null, s), h('code', null, code)), thumb && h('img', {src:thumb, alt:''}))
+      : h('div', {className:'hl'}, h('span', null, t), h('code', null, code)));
+}
+const HBars = (rows, max, range) => h('div', {className:'hbars'}, rows.map((r, i) => h('div', {className:'hbar', key:r[0]},
+  h('span', {className:'hbl'}, r[0]), h('span', {className:'hbt'}, h('i', {'data-fx':'bar', 'data-to':r[1] / max * 100, 'data-range':range || ((0.1 + i * 0.04).toFixed(2) + ',' + (0.45 + i * 0.04).toFixed(2))})), h('span', {className:'hbv'}, (r[2] ? '±' : '') + r[1]))));
+const Cols = (rows, max) => h('div', {className:'cols'}, rows.map((r, i) => h('div', {className:'col', key:r[0]},
+  h('span', {className:'cv'}, r[1]), h('span', {className:'ct'}, h('i', {'data-fx':'col', 'data-to':r[1] / max * 100, 'data-range':(0.15 + i * 0.05).toFixed(2) + ',' + (0.5 + i * 0.05).toFixed(2)})), h('span', {className:'cl'}, r[0]))));
+const NextBand = (i, href, src, label, name, stipple) => Band(i, 'Volgende', 'night', h('a', {href, className:'nextin'},
+  stipple ? h('div', {style:{position:'absolute', inset:0}}, h(P.StippleField, {scene:'popup', seed:3, height:'100%', alt:''})) : h(Bit, {src, alt:'', pixel:4, ev:true, style:{position:'absolute', inset:0}}),
+  h(Cross), h('div', {className:'nextt'}, h('span', {className:'lbl'}, label), h('div', {className:'dxl'}, name))));
+
+function Rail({chapters}) {
+  const [a, setA] = React.useState(0);
+  React.useEffect(() => {
+    const els = [...document.querySelectorAll('[data-chap]')];
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setA(+e.target.dataset.chap) }), {rootMargin:'-49% 0px -50% 0px'});
+    els.forEach(e => io.observe(e)); return () => io.disconnect();
+  }, [chapters.join()]);
+  const to = i => { const el = document.querySelector('[data-chap="' + i + '"]'); el && el.scrollIntoView({behavior:still ? 'auto' : 'smooth'}) };
+  return h('nav', {className:'rail', 'aria-label':'Hoofdstukken'}, h('span', {className:'rn'}, String(a + 1).padStart(2, '0')),
+    chapters.map((c, i) => h('button', {key:c, type:'button', className:'rd' + (i === a ? ' on' : ''), onClick:() => to(i), 'aria-label':c, title:c}, h('i'))),
+    h('span', {className:'rc'}, chapters[a]));
+}
+const CTitle = (t, cls) => h('h1', {className:'ctitle ' + (cls || '')}, t);
+
+/* ---------- Presented By ---------- */
+function PB() {
+  useScenes('pb');
+  const CH = ['Opening','Concept','Locatie','Line-up','Visuals','Marketing','Content','Aankleding','Objecten','Cijfers','Edities','Volgende'];
+  return h(P.EventScope, {event:'presented-by'},
+    Scene(0, 'Opening', 240, 'night',
+      Reveal(h(Bit, {src:PH.dans, alt:'', pixel:4, ev:true, style:{position:'absolute', inset:0}}), PH.dans, '0.05,0.5'),
+      h('div', {className:'scrim'}), h(Cross),
+      h(Hud, {tl:'Eindhoven, 2019 tot 2024', tr:'PB_ORB', bl:'Scroll', br:'Foto: Xaveer May'}),
+      h('div', {className:'vtext'}, 'Hiphopfeest, twaalf edities, Oude Rechtbank'),
+      Show('0.5,1', 'frames', h(P.PartFrames, {frames:[{x:54,y:18,w:16,h:22,code:'PB_01 Laser'},{x:14,y:52,w:34,h:30,code:'PB_02 Publiek'}]})),
+      h('div', {className:'bigdata'}, h('div', null, Count(12, '', '0.1,0.5'), h('small', null, 'Edities')), h('div', null, Count(3, '', '0.2,0.6'), h('small', null, 'Zalen, NYE 2022')), h('div', null, Count(300, '', '0.3,0.7'), h('small', null, 'Bezoekers, max per editie'))),
+      Show('0.35,1', 'hpanel', h(Panel, {head:'Presented By', rows:[['ID','PB_ORB'],['Edities','12'],['Thuisbasis','Oude Rechtbank']], bar:['NYE 2022', 100, '0.45,0.8']})),
+      CTitle('Presented By')),
+    Scene(1, 'Concept', 320, 'night',
+      h('div', {className:'flip', 'data-fx':'flip', 'data-range':'0.05,0.95'}, CHRONO.map(e => h('div', {className:'fl', key:e.id, 'data-name':e.name, 'data-meta':e.code + ', ' + e.when},
+        BG(im(e.img), 'blur'), h('img', {className:'poster', src:im(e.img), alt:'Key visual van ' + e.name})))),
+      h(Cross),
+      h('div', {className:'flipinfo'}, h('div', {className:'lbl'}, 'Elke editie een nieuwe wereld'),
+        h('div', {className:'flipnum'}, h('span', {'data-flip-num':1}, '01'), h('small', null, '/' + String(CHRONO.length).padStart(2, '0'))),
+        h('div', {className:'dm', 'data-flip-name':1}, CHRONO[0].name), h('div', {className:'lbl', 'data-flip-meta':1}, CHRONO[0].code)),
+      h('div', {className:'tline'},
+        h('div', {className:'tlax'}, PER_YEAR.map(y => h('div', {className:'tly', key:y[0]}, h('div', {className:'tlm'}, CHRONO.filter(e => e.year === y[0]).map(e => h('i', {key:e.id, 'data-tick':CHRONO.indexOf(e), title:e.name}))), h('span', null, y[0])))),
+        h('div', {className:'lbl'}, '10 van 12 edities in beeld; 2021 geen editie'))),
+    Scene(2, 'Locatie', 220, 'paper',
+      h('div', {className:'bgl'}, h(P.StippleField, {scene:'rooms', seed:7, height:'100%', alt:'Doorsnede van de Oude Rechtbank met drie zalen'})),
+      Show('0.1,1', 'frames', h(P.PartFrames, {frames:[{x:10,y:30,w:24,h:40,code:'Zaal 1'},{x:40,y:24,w:26,h:46,code:'Zaal 2'},{x:70,y:32,w:22,h:38,code:'Zaal 3'}]})),
+      Show('0.15,1', '', h(Hot, {x:40, y:24, t:'Zaal 2', s:'Main, Oude Rechtbank', code:'PB_ORB_Z2', thumb:im('nye-cover')})),
+      Show('0.25,1', '', h(Hot, {x:70, y:30, t:'NYE 2022', s:'Drie zalen, uitverkocht', code:'PB_NYE_22', thumb:im('nye-cblock')})),
+      Show('0.35,1', '', h(Hot, {x:12, y:70, t:'Stratumseind 32', s:'Thuisbasis, ongeveer zeven edities', code:'PB_ORB'})),
+      h('div', {className:'side'}, h('h2', {className:'dm'}, 'Locaties'), HBars(VENUES, 7), h('p', {className:'lbl', style:{marginTop:'var(--space-3)'}}, 'Edities per locatie'))),
+    Scene(3, 'Line-up', 240, 'night',
+      BG(PH.spk, 'blur dark'), h(Cross),
+      h('div', {className:'lu'},
+        h('div', null, h('h2', {className:'dm'}, 'Vaste namen'), HBars(NAMES.slice(0, 7), 6), h('p', {className:'lbl', style:{marginTop:'var(--space-3)'}}, 'Boekingen in de tien edities in beeld')),
+        h('div', {className:'lunum'}, Count(28, '', '0.05,0.6'), h('small', null, 'Namen op de affiche'))),
+      h('div', {className:'marq'}, h('div', {className:'mtrack', 'data-fx':'track', 'data-range':'0,1'}, NAMES.map(n => h('span', {key:n[0]}, n[0]))))),
+    Scene(4, 'Visuals', 320, 'night',
+      h(Cross),
+      h('div', {className:'vhead'}, h('h2', {className:'dl', style:{margin:0}}, 'Visuals'), h('span', {className:'lbl'}, 'Scroll om door de key visuals te bladeren')),
+      h('div', {className:'hscroll'}, h('div', {className:'htrack', 'data-fx':'track', 'data-range':'0.05,0.95'}, CHRONO.map(e => h('a', {className:'hcard2', href:'#pb-' + e.id, key:e.id},
+        h('img', {src:im(e.img), alt:'Key visual van ' + e.name}), h('div', {className:'scap'}, h('b', null, e.name), h('span', null, e.year))))))),
+    Scene(5, 'Marketing', 240, 'night',
+      BG(im('kingsnight'), 'blur dark'), h(Cross),
+      h('div', {className:'mk'},
+        h('div', null, h('h2', {className:'dm'}, 'Kingsnight, tien stories'), h('p', {className:'body', style:{marginTop:'var(--space-3)'}}, 'Elke fase van de kaartverkoop kreeg een eigen story. Van de eerste namen tot uitverkocht.')),
+        h('svg', {className:'steps', viewBox:'0 0 1000 380', role:'img', 'aria-label':'Tien stories in de volgorde van de kaartverkoop'},
+          h('path', {d:KN.map((k, i) => (i ? 'L' : 'M') + (40 + i * 100) + ' ' + (340 - i * 28) + (i < KN.length - 1 ? ' L' + (140 + i * 100) + ' ' + (340 - i * 28) : '')).join(' '), pathLength:1, className:'sline', 'data-fx':'draw', 'data-range':'0.1,0.75', style:{strokeDasharray:1, strokeDashoffset:1}}),
+          KN.map((k, i) => h('g', {key:k, className:'sdot' + (/SOLDOUT/.test(k) ? ' so' : '')}, h('rect', {x:34 + i * 100, y:334 - i * 28, width:12, height:12}), h('text', {x:44 + i * 100, y:322 - i * 28, transform:'rotate(-40 ' + (44 + i * 100) + ' ' + (322 - i * 28) + ')'}, k)))),
+        h('p', {className:'lbl'}, 'Volgorde van de stories; geen verkoopcijfers'))),
+    h('section', {className:'band', key:'posts', 'aria-label':'Posts'}, W(h('div', {className:'slides'},
+      h(P.SocialSlide, {width:300, event:'presented-by', seed:8, theme:'night', title:'Drie zalen, één nacht, uitverkocht', annotations:[{label:'Zaal 2', caption:'Main', tone:'event', x:50, y:46, direction:'down', length:30}], caption:['NYE 2022','Oude Rechtbank'], hint:'1/3'}),
+      h(P.SocialSlide, {width:300, event:'presented-by', theme:'night', photo:im('pb6-ticket'), photoAlt:'Groepsticket van editie 6', title:'Vijf kaarten, één gratis', caption:['Editie 6','Groepsticket'], hint:'2/3'}),
+      h(P.SocialSlide, {width:300, event:'presented-by', theme:'night', photo:im('pb9-banner'), photoAlt:'Banner van Area 51', title:'Twee weken aanloop', caption:['Editie 9','HAVEN'], hint:'3/3'})))),
+    Scene(6, 'Content', 220, 'night',
+      BG(PH.dans, 'zoom'), h('div', {className:'scrim'}), h(Cross),
+      h(Hud, {tl:'Content', tr:'PB_ORB', bl:'Dansvloer', br:'Foto: Xaveer May'}),
+      Show('0.1,1', '', h(Hot, {x:60, y:24, t:'Logo als laser', s:'Projectie op de dansvloer', code:'PB_01', thumb:PH.dans})),
+      Show('0.2,1', '', h(Hot, {x:26, y:60, t:'Publiek', s:'Foto vanuit de menigte', code:'PB_02', thumb:PH.bril})),
+      Show('0.3,1', '', h(Hot, {x:76, y:62, t:'Fotograaf', s:'Xaveer May', code:'PB_FOTO', thumb:PH.spk})),
+      Show('0.4,1', 'film', h('div', {className:'vph'}, h('span', {className:'lbl'}, 'Plaatshouder'), h('b', null, 'Aftermovie'), h('span', null, 'Video volgt')),
+        [PH.bril, PH.spk, im('hoopcup'), im('cozy'), im('rodeo')].map((s, i) => h('div', {className:'fthumb', key:i}, h(Bit, {src:s, alt:'', pixel:2, ev:true, style:{position:'absolute', inset:0}}), h('img', {src:s, alt:'Foto ' + (i + 1) + ' uit het archief'})))),
+      CTitle('Content', 'small')),
+    Scene(7, 'Aankleding', 220, 'night',
+      Reveal(h(Bit, {src:im('pb9-story'), alt:'', pixel:4, ev:true, style:{position:'absolute', inset:0}}), im('pb9-story'), '0.05,0.45'),
+      h('div', {className:'scrim'}), h(Cross),
+      Show('0.3,1', '', h(Hot, {x:42, y:46, t:'Neon Pb', s:'In de dj-booth, editie 9', code:'PB_09_NEON', thumb:im('pb9-story')})),
+      Show('0.4,1', '', h(Hot, {x:30, y:22, t:'Projectie', s:'Boven de booth, editie 9', code:'PB_09_PROJ', thumb:im('pb9-banner')})),
+      h('div', {className:'side dark'}, h('h2', {className:'dm'}, 'Per editie'), h('ul', {className:'alist'},
+        [['Logo als laser','Dansvloer'],['Eigen backdrop-video’s','Editie 3'],['Drie zalen, drie identiteiten','NYE 2022'],['Backdrop-video met Leverage','NYE 2022'],['Barber en 3D-projectie','Hoop Cup']].map(a => h('li', {key:a[0]}, h('b', null, a[0]), h('span', {className:'lbl'}, a[1]))))),
+      CTitle('Aankleding', 'small')),
+    Band(8, 'Objecten', 'night', W(h('h2', {className:'dl'}, 'Objecten'), wall())),
+    Scene(9, 'Cijfers', 220, 'night',
+      BG(PH.dans, 'blur dark'), h(Cross),
+      h('div', {className:'nums'},
+        h('div', {className:'nb', style:{left:'8%', top:'18%'}}, Count(12, '', '0.05,0.4'), h('small', null, 'Edities, 2019 tot 2024')),
+        h('div', {className:'nb', style:{left:'46%', top:'30%'}}, Count(200, '', '0.1,0.45'), '–', Count(300, '', '0.1,0.45'), h('small', null, 'Bezoekers per editie')),
+        h('div', {className:'nb tape', style:{left:'14%', top:'52%'}}, Count(100, '%', '0.15,0.5'), h('small', null, 'Uitverkocht, NYE 2022')),
+        h('div', {className:'nb', style:{left:'58%', top:'58%'}}, Count(14, ' dagen', '0.2,0.55'), h('small', null, 'Aanloop editie 9'))),
+      h('div', {className:'yr'}, h('div', {className:'lbl', style:{marginBottom:'var(--space-2)'}}, 'Edities in beeld per jaar'), Cols(PER_YEAR, 5))),
+    Band(10, 'Edities', 'night', W(h('h2', {className:'dl'}, 'Edities'), h('div', {className:'g3'}, ED.map(e => h('div', {key:e.id}, Tile({href:'#pb-' + e.id, src:im(e.img), alt:e.name, name:e.name, meta:e.year, ev:true})))))),
+    h(P.EventScope, {event:'prjct-popup'}, NextBand(11, '#prjct-popup', null, 'Volgend event', 'PRJCT Pop-up', true)),
+    h(Rail, {chapters:CH}));
+}
+
+/* ---------- PRJCT Pop-up ---------- */
+function Popup() {
+  useScenes('pp');
+  const CH = ['Opening','Concept','Locatie','Programma','Aankleding','Volgende'];
+  return h(P.EventScope, {event:'prjct-popup'},
+    Scene(0, 'Opening', 220, 'night',
+      h('div', {className:'bgl'}, h(P.StippleField, {scene:'popup', seed:3, height:'100%', alt:'De pop-up als tekening'})), h(Cross),
+      h(Hud, {tl:'Eindhoven, juni 2019', tr:'PP_TSH_1X', bl:'Scroll', br:'Tekening'}),
+      h('div', {className:'bigdata'}, h('div', null, Count(2, '', '0.1,0.5'), h('small', null, 'Dagen')), h('div', null, Count(2, '', '0.2,0.6'), h('small', null, 'Drop'))),
+      Show('0.3,1', 'hpanel', h(Panel, {head:'PRJCT Pop-up', rows:[['ID','PP_TSH_1X'],['Plek','The Student Hotel'],['Data','28 en 29 juni 2019'],['Release','Drop 2, SS19']]})),
+      CTitle('PRJCT Pop-up')),
+    Scene(1, 'Concept', 200, 'night',
+      h('div', {className:'bgl ss19', style:{background:'var(--event)'}}, h(P.HalftoneField, {text:'SS19', pitch:14, tone:'on-event', alt:'SS19 in punten'})), h(Cross),
+      h('div', {className:'flipinfo'}, h('div', {className:'dxl', style:{color:'var(--on-event)'}}, 'Drop 2'), h('p', {className:'lead', style:{color:'var(--on-event)', marginTop:'var(--space-4)'}}, 'Release met archive sale en de launch van de Creative Movement.'))),
+    Scene(2, 'Locatie', 220, 'paper',
+      h('div', {className:'bgl'}, h(P.StippleField, {scene:'popup', seed:5, height:'100%', alt:'Plattegrond van de pop-up'})),
+      Show('0.1,1', '', h(Hot, {x:20, y:30, t:'Tv-stapel', s:'Video’s op negen schermen', code:'PP_TV'})),
+      Show('0.2,1', '', h(Hot, {x:58, y:22, t:'Backdrop', s:'2,5 × 2,5 m', code:'PP_BD'})),
+      Show('0.3,1', '', h(Hot, {x:44, y:62, t:'Museumopstelling', s:'Werk van de Creative Movement', code:'PP_MUS'})),
+      Show('0.4,1', '', h(Hot, {x:72, y:58, t:'Rekken', s:'Archive sale', code:'PP_SALE'})),
+      h('div', {className:'side'}, h(Panel, {head:'The Student Hotel', rows:[['Adres','Stationsweg 1'],['Dagen','2'],['Stad','Eindhoven']]}))),
+    Scene(3, 'Programma', 200, 'night', h(Cross),
+      h('div', {className:'lu'}, h('ul', {className:'names'}, ['Archive sale','Museumopstelling','Dj','Performances','Fotograaf','Cinematograaf'].map(n => h('li', {key:n, style:{fontSize:'clamp(26px,4.4vw,64px)'}}, n))))),
+    Scene(4, 'Aankleding', 220, 'night', h(Cross),
+      h('div', {className:'tvwrap'}, h(P.TVStack3D, {cols:3, rows:3, tvWidth:100, height:460, finish:'contour', alt:'Stapel van negen tv’s als lijntekening', frames:[{x:16,y:22,w:30,h:24,code:'TV_01'},{x:50,y:50,w:30,h:24,code:'TV_05'}], hub:{x:90,y:8,label:'PP_TSH_1X'}})),
+      CTitle('Tv-stapel', 'small')),
+    h(P.EventScope, {event:'presented-by'}, NextBand(5, '#presented-by', PH.dans, 'Volgend event', 'Presented By')),
+    h(Rail, {chapters:CH}));
+}
+
+/* ---------- editie ---------- */
+const split = t => { const i = t.indexOf('. '); return i > 0 && i < 100 ? [t.slice(0, i + 1), t.slice(i + 2)] : [t, ''] };
+const people = t => t === TODO ? [] : t.replace(/\.$/, '').replace(/,? gehost door .*$/, '').replace(/\. Rest.*$/, '').split(/, | en /).filter(Boolean);
+/* ---------- editie: vaste opbouw voor elke eventpagina ----------
+   Volgorde: concept en doel, mood, van idee tot uitvoering, de poster ontleed,
+   line-up en announcements, social content, extra's, aankleding en techniek, resultaat.
+   Een sectie zonder materiaal toont een gemarkeerde lege plek, zodat elke pagina dezelfde opbouw houdt. */
+const E = k => 'img/ed/' + k + '.webp';
+const MEDIA = {
+  kingsnight:{pal:[['#c7a247',30],['#d4b153',22],['#b4903c',19],['#efd46d',14],['#e1c260',14]],
+    mood:[im('kingsnight'), E('kn-poster'), E('kn-artist-ydnas')], announce:[E('kn-artist-ydnas'), E('kn-artist-boolin')], social:[E('kn-poster'), im('kingsnight')],
+    photos:[E('kn-2'), E('kn-9'), E('kn-3'), E('kn-6'), E('kn-4'), E('kn-7'), E('kn-5'), E('kn-10'), E('kn-8'), E('kn-1')], credit:'Xaveer May',
+    extras:[{code:'PB_MONEY', title:'PB-biljetten', img:E('kn-9'), ratio:1.5, note:'Biljetten van 50 met het PB-logo, die over het podium en de dansvloer vlogen.', sig:'dollar'},
+      {code:'PB_NEON', title:'Neon Pb-letter', img:E('kn-4'), ratio:0.67, note:'De neon Pb-letter hing boven het podium in de Effenaar.'}],
+    tech:[['Genres','US en UK hiphop, grime, trap, R&B'],['Host','iCEJUSTFLEXIN’'],['Zaal','Effenaar']]},
+  hoopcup:{pal:[['#020a1a',29],['#5c6278',27],['#a87f78',18],['#322c33',18],['#c2aba7',8]],
+    mood:[im('hoopcup'), E('hc-afterparty'), E('hc-sound')], photos:[im('hoopcup')], credit:'Maarten Groot',
+    announce:[E('hc-lineup')], social:[E('hc-lineup'), E('hc-sound'), E('hc-projection'), E('hc-fashion'), E('hc-afterparty')],
+    extras:[{code:'HC_BALL', title:'Custom basketballs', note:'Op maat gemaakte ballen voor het toernooi.'}],
+    tech:[['Locatie','Klokgebouw'],['Afterparty','De Huiskamer, 21:00 tot 00:00'],['Partners','3x3 Unites, Krajicek Foundation']]},
+  area51:{pal:[['#6f7474',25],['#231e1f',25],['#b4b0af',22],['#484c4b',15],['#302e2e',12]],
+    mood:[im('pb9-story'), E('pb9-story2'), im('pb9-banner')], social:[im('pb9-story'), E('pb9-story2'), E('pb9-stage')], photos:[E('pb9-stage')],
+    extras:[{code:'PB9_NEON', title:'Neon Pb-letter', img:E('pb9-stage'), note:'De letter brandde in de dj-booth, met projectie op de muur erboven.'}],
+    tech:[['Locatie','HAVEN, Dynamo'],['Aanloop','Twee weken']]},
+  nye:{pal:[['#5e75a9',27],['#524178',23],['#a0b3c4',21],['#5f5295',16],['#555595',14]],
+    mood:[E('nye-poster'), im('nye-cover'), E('nye-crowd')], social:[E('nye-poster'), im('nye-info'), im('nye-cblock'), E('nye-recap-1'), E('nye-recap-2')], photos:[E('nye-recap-4'), E('nye-crowd'), E('nye-recap-1'), E('nye-recap-3'), E('nye-recap-5'), E('nye-recap-2')],
+    video:{src:'img/ed/nye-clip.mp4', poster:E('nye-clip-poster'), label:'31 dec 2022, 23:31'},
+    tech:[['Tijden','22:30 tot 06:00'],['Zalen','3, elk met een eigen block (B, C en L)'],['Genres','Hiphop, R&B, afro, grime, underground'],['Backdrop','Video met Leverage']]},
+  pb6:{pal:[['#5d5d5d',30],['#606060',26],['#636362',21],['#585858',14],['#958540',9]],
+    mood:[E('pb6-announce'), im('pb6-lawson'), E('pb6-artist-ydnas')], announce:[E('pb6-artist-ydnas'), E('pb6-artist-jfry'), im('pb6-lawson')], social:[E('pb6-announce'), im('pb6-ticket')],
+    extras:[{code:'PB6_GROUP', title:'Groepsticket', img:im('pb6-ticket'), ratio:1.6, note:'Vijf kaarten, één gratis: vrienden samen naar binnen.'}],
+    tech:[['Tijden','23:00 tot 04:00'],['Blocks','B Block en C Club'],['Genres','R&B, hiphop, underground, house']]},
+  pb5:{pal:[['#3c4850',24],['#171e1d',23],['#5c636b',22],['#6d717b',22],['#939597',9]],
+    mood:[E('pb5-announce')], social:[E('pb5-announce')],
+    extras:[{code:'PB5_TOWEL', title:'Handdoek', img:E('pb5-handdoek'), ratio:0.5, note:'Eigen handdoek met het Pb-monogram als patroon.'}],
+    tech:[['Genres','Hiphop, R&B, underground']]},
+  pb4:{pal:[['#bababa',30],['#a5a4a9',29],['#c0c0c0',16],['#aeadb0',13],['#e4e4e6',12]],
+    mood:[E('pb4-announce'), im('pb4-timetable')], announce:[E('pb4-artist-main'), E('pb4-artist-club')], social:[E('pb4-announce'), im('pb4-timetable')],
+    tech:[['Tijden','23:00 tot 04:00'],['Zalen','Main (US en UK hiphop) en Club (R&B, underground)']]},
+  tloy:{pal:[['#b58c6f',48],['#1e1814',38],['#b28c70',7],['#b78f71',5],['#b68c6f',2]],
+    mood:[im('tloy'), E('tloy-a1'), E('tloy-3')], photos:[E('tloy-a6'), E('tloy-2'), E('tloy-a1'), E('tloy-1'), E('tloy-a4'), E('tloy-3'), E('tloy-a2'), E('tloy-a5'), E('tloy-4'), E('tloy-a3')],
+    extras:[{code:'TLOY_VJ', title:'Backdrop-video’s', note:'Zeven eigen video’s voor het scherm achter de booth.'}],
+    tech:[['Scherm','Eigen videovisuals achter de booth']]},
+  cozy:{pal:[['#c29e8f',22],['#040409',21],['#332725',20],['#08060d',19],['#140b10',18]],
+    mood:[im('cozy'), E('cozy-2'), E('cozy-moneygun')], photos:[E('cozy-1'), E('cozy-a5'), E('cozy-a1'), E('cozy-2'), E('cozy-a2'), E('cozy-moneygun'), E('cozy-a3'), E('cozy-a8'), E('cozy-a4'), E('cozy-a9'), E('cozy-a6'), E('cozy-3'), E('cozy-a7')],
+    extras:[{code:'PB_DOLLAR', title:'Dollarbiljetten', img:E('cozy-moneygun'), note:'Geldpistolen die PB-dollars de zaal in schoten.', sig:'dollar'}]},
+  rodeo:{pal:[['#4d3e30',24],['#9a8b82',21],['#1e1f0d',20],['#2b2310',18],['#382716',17]],
+    mood:[im('rodeo'), E('rodeo-2')], photos:[E('rodeo-2'), E('rodeo-1'), E('rodeo-a5'), E('rodeo-4'), E('rodeo-a2'), E('rodeo-3'), E('rodeo-a3'), E('rodeo-5'), E('rodeo-a4')],
+    tech:[['Fotografie','Analoge film']]}
+};
+
+/* lege plek met label: laat zien wat in deze sectie hoort */
+const Slot = (label, sub) => h('div', {className:'slot'}, h('b', null, label), sub && h('span', null, sub));
+const SecHead = (n, title, sub) => h('div', {className:'shead'}, h('span', {className:'snum'}, String(n).padStart(2, '0')), h('h2', {className:'dl'}, title), sub && h('p', {className:'ssub'}, sub));
+
+function Lightbox({list, at, close}) {
+  const [i, setI] = React.useState(at);
+  React.useEffect(() => {
+    const k = ev => { if (ev.key === 'Escape') close(); if (ev.key === 'ArrowRight') setI(x => (x + 1) % list.length); if (ev.key === 'ArrowLeft') setI(x => (x - 1 + list.length) % list.length) };
+    addEventListener('keydown', k); return () => removeEventListener('keydown', k);
+  }, []);
+  return h('div', {className:'lbx', role:'dialog', 'aria-label':'Foto ' + (i + 1) + ' van ' + list.length, onClick:close},
+    h('img', {src:list[i], alt:'', onClick:ev => { ev.stopPropagation(); setI((i + 1) % list.length) }}),
+    h('div', {className:'lbxbar'}, h('span', null, String(i + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0')), h('button', {type:'button', className:'sq', onClick:close}, 'Sluiten')));
+}
+
+function Gallery({list, name, credit}) {
+  const [o, setO] = React.useState(-1);
+  return h(F, null,
+    h('div', {className:'masonry'}, list.map((src, j) => h('button', {type:'button', key:src, className:'mfig', onClick:() => setO(j), 'aria-label':'Open foto ' + (j + 1)},
+      h('img', {src, alt:'Foto van ' + name, loading:'lazy'}), h('span', {className:'mcode'}, String(j + 1).padStart(2, '0'))))),
+    credit && h('p', {className:'lbl', style:{marginTop:'var(--space-4)'}}, 'Foto’s: ' + credit),
+    o >= 0 && h(Lightbox, {list, at:o, close:() => setO(-1)}));
+}
+
+function Edition({id}) {
+  useScenes(id);
+  const i = ED.findIndex(e => e.id === id), e = ED[i], next = ED[i - 1] || ED[ED.length - 1];
+  const M = MEDIA[id] || {};
+  const host = /gehost door (.*)\./.exec(e.lineup);
+  const [c1, c2] = split(e.concept);
+  const lu = people(e.lineup);
+  const vis = e.visuals.replace(/\.$/, '').split(/, (?=[a-z])/).slice(0, 3);
+  const pos = [[18, 20], [62, 48], [24, 74]];
+  const mood = M.mood && M.mood.length ? M.mood : [im(e.img)];
+  const steps = [['Idee', c1], ['Beeld', e.visuals], ['Uitingen', e.assets], ['Campagne', e.content], ['De avond', e.aankleding], ['Recap', M.photos || M.video ? 'Foto’s' + (M.video ? ' en video' : '') + ' van de avond.' : TODO]];
+  const CH = ['Opening', 'Concept', 'Mood', 'Proces', 'Poster', 'Line-up', 'Social', 'Extra’s', 'Techniek', 'Resultaat', 'Galerij', 'Volgende'];
+  const PANEL = h(Panel, {head:e.name, img:im(e.img), logo:e.logo ? 'assets/logos/' + e.logo + '.webp' : null, rows:[['Editie', e.code], ['Datum', e.when], ['Plek', e.venue]].concat(e.status ? [['Status', e.status]] : []), bar:e.status ? ['Verkocht', 100, '0.4,0.8'] : null});
+  return h(P.EventScope, {event:'presented-by'},
+    /* 00 opening */
+    Scene(0, 'Opening', 200, 'night',
+      Reveal(h(Bit, {src:im(e.img), alt:'', pixel:5, ev:true, style:{position:'absolute', inset:0}}), im(e.img), '0.05,0.5'),
+      h('div', {className:'scrim'}), h(Cross),
+      h(Hud, {tl:'Presented By, ' + e.code, tr:e.year, bl:'Scroll', br:e.venue}),
+      h('div', {className:'vtext'}, e.venue + ', ' + e.when),
+      Show('0.3,1', 'hpanel', PANEL), CTitle(e.name)),
+
+    /* 01 concept en doel */
+    Scene(1, 'Concept', 180, 'night', BG(mood[0], 'blur dark'), h(Cross),
+      h('div', {className:'cgrid'},
+        h('div', null, h('span', {className:'snum'}, '01 Concept'), h('div', {className:'dl', style:{maxWidth:'22ch', marginTop:'var(--space-4)'}}, c1), c2 && Show('0.15,1', '', h('p', {className:'lead', style:{marginTop:'var(--space-6)', maxWidth:'52ch'}}, c2))),
+        Show('0.3,1', 'cside', h('div', {className:'kv2'}, h('span', null, 'Doel'), e.goal ? h('b', null, e.goal) : Slot('Nog aanvullen', 'Wat moest deze editie bereiken?')),
+          h('div', {className:'kv2'}, h('span', null, 'Wanneer'), h('b', null, e.when)), h('div', {className:'kv2'}, h('span', null, 'Waar'), h('b', null, e.venue))))),
+
+    /* 02 mood */
+    Scene(2, 'Mood', 260, 'night', h(Cross),
+      h('div', {className:'moodhead'}, h('span', {className:'snum'}, '02 Mood'), h('div', {className:'dm'}, 'Hoe het voelde')),
+      h('div', {className:'hscroll moodtrack'}, h('div', {className:'htrack', 'data-fx':'track', 'data-range':'0.08,0.92'},
+        mood.map((src, j) => h('figure', {className:'mfr', key:j}, h('img', {src, alt:'Moodbeeld ' + (j + 1) + ' van ' + e.name}), h('figcaption', null, e.code.toUpperCase().replace(' ', '_') + '_M' + (j + 1)))),
+        M.pal && h('div', {className:'palcard'}, h('span', {className:'lbl'}, 'Kleur in het key visual'),
+          M.pal.map((c, j) => h('div', {className:'palrow', key:j}, h('i', {style:{background:c[0]}}), h('code', null, c[0]), h('span', {className:'palbar'}, h('em', {'data-fx':'bar', 'data-to':c[1] / M.pal[0][1] * 100, 'data-range':(0.4 + j * 0.05).toFixed(2) + ',' + (0.7 + j * 0.05).toFixed(2), style:{background:c[0]}})), h('b', null, c[1] + '%'))),
+          h('p', {className:'lbl muted'}, 'Gemeten op het key visual, vijf hoofdkleuren'))))),
+
+    /* 03 van idee tot uitvoering */
+    Scene(3, 'Proces', 220, 'paper',
+      h('div', {className:'wrap proc'},
+        SecHead(3, 'Van idee tot uitvoering'),
+        h('div', {className:'road'},
+          h('svg', {className:'roadline', viewBox:'0 0 100 2', preserveAspectRatio:'none', 'aria-hidden':true}, h('line', {x1:0, y1:1, x2:100, y2:1, pathLength:1, 'data-fx':'draw', 'data-range':'0.05,0.7', style:{strokeDasharray:1, strokeDashoffset:1}})),
+          steps.map((st, j) => h(F, {key:j}, Show((0.06 + j * 0.11).toFixed(2) + ',1', 'rstep', h('i', {className:'rdot'}), h('span', {className:'rstn'}, String(j + 1).padStart(2, '0') + ' ' + st[0]),
+            st[1] === TODO ? Slot('Nog aanvullen') : h('p', null, st[1]))))))),
+
+    /* 04 de poster ontleed */
+    Scene(4, 'Poster', 220, 'night', BG(im(e.img), 'blur dark'), h(Cross),
+      h('div', {className:'pgrid'},
+        h('div', {className:'kvwrap'}, h('img', {src:im(e.img), alt:'Key visual van ' + e.name}),
+          vis.map((v, j) => h(F, {key:j}, Show((0.1 + j * 0.12).toFixed(2) + ',1', '', h(Hot, {key:j, x:pos[j][0], y:pos[j][1], t:v.charAt(0).toUpperCase() + v.slice(1), s:e.name, code:e.code.replace(' ', '_').toUpperCase() + '_V' + (j + 1), thumb:mood[j + 1] || null}))))),
+        Show('0.2,1', 'pside', h('span', {className:'snum'}, '04 De poster ontleed'),
+          vis.map((v, j) => h('div', {className:'kv2', key:j}, h('span', null, 'V' + (j + 1)), h('b', null, v.charAt(0).toUpperCase() + v.slice(1)))),
+          M.pal && h('div', {className:'swrow'}, M.pal.slice(0, 5).map((c, j) => h('i', {key:j, title:c[0], style:{background:c[0], flex:c[1]}})))))),
+
+    /* 05 line-up en announcements */
+    Band(5, 'Line-up', 'paper', W(SecHead(5, 'Line-up en announcements', lu.length ? lu.length + ' namen op de affiche' + (host ? ', host ' + host[1] : '') : null),
+      lu.length ? h('ul', {className:'names inkn'}, lu.map(x => h('li', {key:x}, x))) : Slot('Line-up nog aanvullen'),
+      M.announce && M.announce.length ? h('div', {className:'acards'}, M.announce.map((src, j) => h('figure', {key:src}, h('img', {src, alt:'Artist announcement ' + (j + 1) + ' van ' + e.name, loading:'lazy'}), h('figcaption', null, 'ANN_' + String(j + 1).padStart(2, '0')))))
+        : Slot('Artist announcements', 'Nog geen artiestposts in het archief gevonden'))),
+
+    /* 06 social content */
+    Band(6, 'Social', 'night', W(SecHead(6, 'Social content', e.content),
+      M.social && M.social.length ? h('div', {className:'phones'}, M.social.map((src, j) => h('div', {className:'phone', key:src}, h('div', {className:'scr'}, h('img', {src, alt:'Social uiting ' + (j + 1) + ' van ' + e.name, loading:'lazy'})), h('span', {className:'lbl'}, 'POST_' + String(j + 1).padStart(2, '0')))))
+        : Slot('Posts en stories', 'Nog aanvullen'),
+      h('p', {className:'lead', style:{marginTop:'var(--space-8)', maxWidth:'60ch'}}, e.assets))),
+
+    /* 07 extra's: objecten en assets die we uitlichten */
+    Band(7, 'Extra’s', 'paper', W(SecHead(7, 'Extra’s', 'Objecten, merch en promotie die bij deze editie horen'),
+      h('div', {className:'xgrid'},
+        (M.extras || []).map(x => h('div', {className:'xcard', key:x.code},
+          h('div', {className:'xstage'}, x.sig === 'dollar' ? OBJ.dollar(phone() ? 190 : 240, 'bitmap') : x.img ? h(P.Card3D, {front:x.img, finish:'bitmap', width:x.ratio && x.ratio < 1 ? 150 : (phone() ? 190 : 240), ratio:x.ratio || 0.8, depth:2, tiltX:12, tiltY:-20, alt:x.title}) : Slot('Beeld volgt')),
+          h('div', {className:'xmeta'}, h('code', null, x.code), h('b', null, x.title), h('p', null, x.note)),
+          h('div', {className:'xanim'}, x.anim ? h('video', {src:x.anim, muted:true, loop:true, autoPlay:true, playsInline:true}) : Slot('3D-animatie', 'Plek voor de bitmap-animatie')))),
+        !(M.extras || []).length && Slot('Nog geen extra’s', 'Denk aan merch, kaarten, banners of objecten op de avond')))),
+
+    /* 08 aankleding en techniek */
+    Band(8, 'Techniek', 'night', W(SecHead(8, 'Aankleding en techniek'),
+      h('div', {className:'tgrid'},
+        e.aankleding === TODO ? Slot('Aankleding nog aanvullen') : h('p', {className:'lead', style:{margin:0}}, e.aankleding),
+        h('div', {className:'spec'}, [['Editie', e.code], ['Datum', e.when], ['Plek', e.venue]].concat(M.tech || []).map(r => h('div', {className:'kv2', key:r[0]}, h('span', null, r[0]), h('b', null, r[1]))))))),
+
+    /* 09 resultaat */
+    M.video ? Scene(9, 'Resultaat', 160, 'night', h('video', {className:'bgl', src:M.video.src, poster:M.video.poster, muted:true, loop:true, autoPlay:true, playsInline:true}), h('div', {className:'scrim'}), h(Cross),
+        h(Hud, {tl:'09 Resultaat', tr:'REC', bl:M.video.label, br:e.venue}), h('div', {className:'vtext'}, 'Beeld van de avond zelf'))
+      : Band(9, 'Resultaat', 'night', W(h('div', {className:'vidslot'}, h(Cross), h(Hud, {tl:'09 Resultaat', tr:'REC', bl:'Aftermovie volgt', br:e.venue}), Slot('Aftermovie', 'Nog niet in het archief')))),
+    Band(10, 'Galerij', 'paper', W(SecHead(9, 'Het resultaat', (M.photos || []).length ? (M.photos.length + ' beelden uit het archief') : null),
+      (M.photos || []).length ? h(Gallery, {list:M.photos, name:e.name, credit:M.credit || e.credit}) : Slot('Foto’s volgen', 'Nog geen foto’s van deze editie in het archief'))),
+
+    NextBand(11, '#pb-' + next.id, im(next.img), 'Volgende editie', next.name),
+    h(Rail, {chapters:CH}));
+}
+
+/* ---------- events in de carrousel: object van Rick, gegevens uit het archief ---------- */
+/* overgang naar een case: zwart blok veegt dicht met de titel, daarna open de case */
+window.goCase = function (href, title, meta) {
+  let o = document.getElementById('cwipe');
+  if (!o) { o = document.createElement('div'); o.id = 'cwipe'; o.setAttribute('aria-hidden', 'true'); o.innerHTML = '<div class="cw-m"></div><div class="cw-t"></div>'; document.body.appendChild(o) }
+  o.querySelector('.cw-t').textContent = title || ''; o.querySelector('.cw-m').textContent = meta || '';
+  let red = false; try { red = matchMedia('(prefers-reduced-motion: reduce)').matches } catch (e) {}
+  if (red) { location.hash = href; scrollTo(0, 0); return }
+  o.className = 'in';
+  setTimeout(() => { location.hash = href; scrollTo(0, 0); setTimeout(() => { o.className = 'out'; setTimeout(() => { o.className = '' }, 600) }, 260) }, 560);
+};
+const byId = id => ED.find(e => e.id === id);
+const pbEv = (obj, id) => { const e = byId(id); return {obj, title:e.name, year:e.year, venue:e.venue, about:e.concept, group:'Presented By',
+  facts:[['Event','Presented By'],['Editie',e.code],['Datum',e.when],['Locatie',e.venue]].concat(e.lineup !== TODO ? [['Line-up', e.lineup.replace(/\.$/, '')]] : []),
+  images:[im(e.img)].concat(((MEDIA[id] || {}).photos || []).slice(0, 3), (EXTRA[id] || []).map(im)).slice(0, 5), href:'#pb-' + id} };
+const CEV = [
+  pbEv('Crown','kingsnight'), pbEv('Cowboy hat','rodeo'), pbEv('Basketball','hoopcup'),
+  {obj:'T-shirt', title:'PRJCT Pop-up', year:'2019', venue:'The Student Hotel', group:'PRJCT', about:'De release van Drop 2 (SS19), met een archive sale en de launch van de Creative Movement.', facts:[['Data','28 en 29 juni 2019'],['Locatie','Stationsweg 1, Eindhoven'],['ID','PP_TSH_1X']], images:[], href:'#prjct-popup'},
+  {obj:'Signpost', title:'Signpost', year:'20XX', venue:'TBA'},
+  pbEv('Sphere cluster','pb6'), pbEv('Teddy bear','tloy'), pbEv('Spray can','pb4'),
+  {obj:'City block', title:'Presented By #8', year:'20XX', venue:'TBA', group:'Presented By', facts:[['Event','Presented By'],['Editie','Editie 8']]},
+  {obj:'CD', title:'PB Radio', year:'20XX', venue:'TBA', group:'Presented By', facts:[['Event','Presented By']], images:['assets/logos/pb-radio.webp']},
+  pbEv('Rocket','nye'), pbEv('Tape','area51'),
+  {obj:'Fan', title:'JDE Partner Event', year:'20XX', venue:'Sevilla', group:'Corporate'},
+  {obj:'Grand piano', title:'EFK Lustrum', year:'20XX', venue:'Bonn', group:'Corporate'},
+  {obj:'Desk bell', title:'AHEAD Americas', year:'2018', venue:'TBA', group:'Corporate'},
+  {obj:'Turntable', title:'Keymusic DJ Contest', year:'20XX', venue:'TBA', group:'Muziek'},
+  {obj:'BBQ', title:'Beatz and Grillz', year:'20XX', venue:'TBA', group:'Muziek'},
+  /* nog zonder object in de ring: Cozy (Editie 2); PB5 krijgt later een oldskool tv */
+  pbEv(null,'pb5'), pbEv(null,'cozy')];
+const LISTED = CEV.filter(e => e.venue !== 'TBA' || e.year !== '20XX');
+
+function Header({r}) {
+  const act = r === 'werk' || r === 'presented-by' || r === 'prjct-popup' || r.indexOf('pb-') === 0;
+  return h('header', {className:'mhead'},
+    h('a', {className:'mlogo', href:'#'}, 'PRJCT EVENTS'),
+    h('nav', {className:'mnav', 'aria-label':'Hoofdmenu'},
+      h('a', {href:'#werk', 'aria-current':act ? 'page' : undefined}, 'Werk'),
+      h('a', {href:'#aanpak', 'aria-current':r === 'aanpak' ? 'page' : undefined}, 'Aanpak'),
+      h('a', {href:'#plan', className:'sq'}, 'Plan je event')));
+}
+
+function Home() {
+  const ref = React.useRef(null);
+  React.useEffect(() => {
+    if (!document.getElementById('carcss')) { const s = document.createElement('style'); s.id = 'carcss'; s.textContent = window.CAROUSEL_CSS || ''; document.head.appendChild(s) }
+    document.documentElement.style.scrollSnapType = 'y proximity';
+    let stop = () => {};
+    try { stop = window.initCarousel ? window.initCarousel(ref.current, CEV) : () => {} } catch (e) { ref.current.textContent = '3D kon niet laden.' }
+    return () => { document.documentElement.style.scrollSnapType = ''; stop && stop() };
+  }, []);
+  return h(F, null,
+    h('div', {ref, className:'carroot'}),
+    h('section', {className:'sec'}, h('div', {className:'wrap'},
+      h('div', {className:'intro'},
+        h('h1', {className:'dl', style:{margin:0}}, 'Events van idee tot afbouw'),
+        h('div', null, h('p', {className:'body'}, 'Concept, branding, productie en de avond zelf. Twaalf edities Presented By, een pop-up en events voor merken in binnen- en buitenland.'),
+          h('div', {className:'row', style:{marginTop:'var(--space-6)'}}, h('a', {className:'sq dark', href:'#werk'}, 'Bekijk het werk'), h('a', {className:'sq', href:'#plan'}, 'Plan je event')))))),
+    h(Werkindex, {limit:6}));
+}
+
+function Werkindex({limit}) {
+  const [hov, setHov] = React.useState(-1);
+  const rows = limit ? LISTED.slice(0, limit) : LISTED;
+  const cur = rows[hov];
+  return h('section', {className:'sec', style:{paddingTop:0}}, h('div', {className:'wrap'},
+    h('div', {className:'widx'},
+      h('ol', {className:'wlist', onMouseLeave:() => setHov(-1)}, rows.map((e, i) => h('li', {key:e.title},
+        h(e.href ? 'a' : 'div', {href:e.href, className:'wrow' + (e.href ? '' : ' off'), onMouseEnter:() => setHov(i), onFocus:() => setHov(i), onClick:e.href ? ev => { if (ev.metaKey || ev.ctrlKey) return; ev.preventDefault(); window.goCase(e.href, e.title, [e.year, e.venue].join(' / ')) } : undefined},
+          h('span', {className:'wn'}, String(i + 1).padStart(2, '0')), h('span', {className:'wt'}, e.title), h('span', {className:'wy'}, e.year),
+          h('span', {className:'wv'}, h('span', {className:'badge'}, e.venue)), h('span', {className:'wa', 'aria-hidden':true}, e.href ? '↗' : 'Case volgt'))))),
+      h('div', {className:'wprev', 'aria-hidden':true}, cur && cur.images && cur.images[0] ? h(Bit, {key:cur.title, src:cur.images[0], alt:'', pixel:3, ev:true, style:{position:'absolute', inset:0}}) : h('div', {className:'ph'}, h('span', null, cur ? 'FOTO VOLGT' : 'BEWEEG OVER EEN EVENT')))),
+    limit && h('div', {style:{marginTop:'var(--space-8)'}}, h('a', {className:'sq', href:'#werk'}, 'Alle events'))));
+}
+
+function Werk() {
+  return h(F, null,
+    h('section', {className:'sec', style:{paddingBottom:'var(--space-8)'}}, h('div', {className:'wrap'},
+      h('div', {className:'top', style:{marginBottom:0}}, h('h1', {className:'dxl'}, 'Werk'), h('span', {className:'lbl'}, LISTED.length + ' events')))),
+    h(Werkindex, null), CTA());
+}
+
+function Aanpak() {
+  return h(F, null,
+    Sec({}, h('h1', {className:'dl'}, 'Weinig events, elk helemaal'),
+      h('p', {className:'lead'}, 'Twaalf edities lang waren we onze eigen klant: thema bedenken, elke kaart verkopen, de zaal zelf neerzetten. Dat doen we nu voor anderen.')),
+    Sec({tight:true}, h('div', {className:'g2'}, SERVICES.map(s => h('div', {key:s.t, style:{borderTop:'1px solid var(--line-strong)', paddingTop:'var(--space-4)'}},
+      h('h3', {className:'dm'}, s.t), h('p', {className:'body muted', style:{marginTop:'var(--space-3)'}}, s.x))))),
+    Sec({theme:'night'}, Title('Pakketten'), h(P.RowList, {rows:PACKS, size:'s'})),
+    Sec({}, Title('Zo werken we'), h(P.ProcessSteps, {steps:STEPS})),
+    CTA());
+}
+
+const NEEDS = ['Concept','Branding','Productie','Techniek','Artiesten','Social'];
+function Plan() {
+  const [step, setStep] = React.useState(1);
+  const [d, setD] = React.useState({type:'Feest', when:'', guests:'', place:'', needs:[], name:'', email:'', phone:''});
+  const [err, setErr] = React.useState('');
+  const [done, setDone] = React.useState(false);
+  const [copied, setCopied] = React.useState('');
+  const set = k => ev => setD(Object.assign({}, d, {[k]:ev.target.value}));
+  const toggle = n => setD(Object.assign({}, d, {needs:d.needs.includes(n) ? d.needs.filter(x => x !== n) : d.needs.concat(n)}));
+  const text = 'Soort event: ' + d.type + '\nWanneer: ' + (d.when || 'nog niet bekend') + '\nGasten: ' + (d.guests || 'nog niet bekend') + '\nLocatie: ' + (d.place || 'nog zoeken') + '\nWat we regelen: ' + (d.needs.join(', ') || 'nog niet gekozen') + '\nNaam: ' + d.name + '\nE-mail: ' + d.email + (d.phone ? '\nTelefoon: ' + d.phone : '');
+  const go = () => {
+    if (step === 5) {
+      if (!d.name.trim()) return setErr('Vul je naam in.');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) return setErr('Vul een volledig e-mailadres in, zoals naam@bedrijf.nl.');
+      setErr(''); return setDone(true);
+    }
+    setErr(''); setStep(step + 1);
+  };
+  const body = done ? h(F, null,
+      h('p', {className:'body'}, 'Je aanvraag staat klaar, maar is nog niet verstuurd. Verstuur hem per mail naar ' + MAIL + '; we bellen je binnen twee werkdagen.'),
+      h('div', {className:'sum'}, text),
+      h('div', {className:'nav2'},
+        h(P.Button, {variant:'tape', href:'mailto:' + MAIL + '?subject=' + encodeURIComponent('Aanvraag: ' + d.type) + '&body=' + encodeURIComponent(text)}, 'Verstuur per mail'),
+        h(P.Button, {variant:'ghost', onClick:() => navigator.clipboard.writeText(text).then(() => setCopied('Gekopieerd'), () => setCopied('Kopiëren lukte niet; selecteer de tekst hierboven.'))}, 'Kopieer'),
+        h(P.Button, {variant:'ghost', onClick:() => { setDone(false); setStep(1) }}, 'Pas aan')),
+      copied && h('p', {className:'body muted', role:'status'}, copied))
+    : h(F, null,
+      h(P.StepIndicator, {step, total:5, labels:['Soort event','Wanneer','Gasten en plek','Wat we regelen','Contact']}),
+      h('div', {style:{margin:'var(--space-8) 0'}},
+        step === 1 && h(P.SegmentedControl, {label:'Wat voor event is het?', options:['Feest','Pop-up','Merkevent','Bedrijfsevent'], value:d.type, onChange:v => setD(Object.assign({}, d, {type:v}))}),
+        step === 2 && h(P.Field, {label:'Wanneer is het?', hint:'Een datum of periode is genoeg.', placeholder:'Bijv. maart 2027', value:d.when, onChange:set('when')}),
+        step === 3 && h('div', {className:'pe-stack', style:{alignItems:'stretch'}},
+          h(P.Field, {label:'Aantal gasten', hint:'Een schatting is genoeg.', inputMode:'numeric', placeholder:'300', value:d.guests, onChange:set('guests')}),
+          h(P.Field, {label:'Locatie', hint:'Laat leeg als je nog zoekt.', value:d.place, onChange:set('place')})),
+        step === 4 && h('div', {className:'chips', role:'group', 'aria-label':'Wat moet er geregeld worden?'}, NEEDS.map(n => h('button', {type:'button', key:n, className:'chip', 'aria-pressed':d.needs.includes(n), onClick:() => toggle(n)}, n))),
+        step === 5 && h('div', {className:'pe-stack', style:{alignItems:'stretch'}},
+          h(P.Field, {label:'Naam', autoComplete:'name', value:d.name, onChange:set('name'), error:err && /naam/.test(err) ? err : undefined}),
+          h(P.Field, {label:'E-mail', type:'email', autoComplete:'email', value:d.email, onChange:set('email'), error:err && /mail/.test(err) ? err : undefined}),
+          h(P.Field, {label:'Telefoon', hint:'Niet verplicht.', type:'tel', autoComplete:'tel', value:d.phone, onChange:set('phone')}))),
+      h('div', {className:'nav2'},
+        step > 1 && h(P.Button, {variant:'ghost', onClick:() => setStep(step - 1)}, 'Vorige'),
+        h(P.Button, {variant:'tape', onClick:go}, step === 5 ? 'Klaar' : 'Volgende')));
+  return Sec({}, h('div', {className:'intake'}, h('h1', {className:'dl'}, 'Plan je event'), body));
+}
+
+const route = () => (location.hash || '').replace('#', '');
+function App() {
+  const [r, setR] = React.useState(route());
+  React.useEffect(() => { const f = () => { setR(route()); window.scrollTo(0, 0) }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, []);
+  const page = r === 'werk' ? h(Werk) : r === 'presented-by' ? h(PB) : r === 'prjct-popup' ? h(Popup) : r === 'aanpak' ? h(Aanpak) : r === 'plan' ? h(Plan, {key:'plan'})
+    : r.indexOf('pb-') === 0 && ED.some(e => 'pb-' + e.id === r) ? h(Edition, {id:r.slice(3), key:r}) : h(Home);
+  const act = r === 'werk' || r === 'presented-by' || r === 'prjct-popup' || r.indexOf('pb-') === 0;
+  return h(F, null,
+    h(Header, {r}),
+    h('main', null, page),
+    h(P.Footer, {columns:[
+      {title:'Werk', links:[{label:'Presented By', href:'#presented-by'},{label:'PRJCT Pop-up', href:'#prjct-popup'}]},
+      {title:'Aanpak', links:[{label:'Wat we doen', href:'#aanpak'},{label:'Plan je event', href:'#plan'}]},
+      {title:'Contact', links:[{label:MAIL, href:'mailto:' + MAIL}]}],
+      legal:['PRJCT Events, Eindhoven','Onderdeel van PRJCT Agency','KvK 89078802']}));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+}
+</script>
+</body>
+</html>
